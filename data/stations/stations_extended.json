@@ -245,7 +245,7 @@
     "oppositeStation": "RailwayStationBorisovaStr",
     "smallText": "\"Borisova\" str., West",
     "langBG": "ЖП гара - Космос",
-    "smallTextBG": "ул. „Борисова“, запад"
+    "smallTextBG": "Ул. „Борисова“, запад"
   },
   "RailwayStationBorisovaStr": {
     "displayName": "Railway Station - Cosmos",
@@ -253,7 +253,7 @@
     "oppositeStation": "Cosmos",
     "smallText": "\"Borisova\" str., East",
     "langBG": "ЖП гара - Космос",
-    "smallTextBG": "ул. „Борисова“, изток"
+    "smallTextBG": "Ул. „Борисова“, изток"
   },
   "Nekrasov": {
     "displayName": "Nekrasov",
@@ -292,7 +292,7 @@
     "number": "44",
     "oppositeStation": "",
     "smallText": "aka Former Fish Market",
-    "langBG": "ул. „Борисова“",
+    "langBG": "Ул. „Борисова“",
     "smallTextBG": "Бивш рибен магазин"
   },
   "RailwayStationNikolaevskaStr": {
@@ -300,7 +300,7 @@
     "number": "45",
     "oppositeStation": "",
     "smallText": "",
-    "langBG": "ЖП гара - ул. „Николаевска“",
+    "langBG": "ЖП гара - Ул. „Николаевска“",
     "smallTextBG": ""
   },
   "ShipbuildingHighSchool": {
@@ -356,7 +356,7 @@
     "number": "52",
     "oppositeStation": "26TutrakanBlvd",
     "smallText": "aka Sugar Factory",
-    "langBG": "бул. „Тутракан“ № 25",
+    "langBG": "Бул. „Тутракан“ № 25",
     "smallTextBG": "Захарен завод"
   },
   "26TutrakanBlvd": {
@@ -364,7 +364,7 @@
     "number": "53",
     "oppositeStation": "25TutrakanBlvd",
     "smallText": "aka Sugar Factory",
-    "langBG": "бул. „Тутракан“ № 26",
+    "langBG": "Бул. „Тутракан“ № 26",
     "smallTextBG": "Захарен завод"
   },
   "19TutrakanBlvdBrickFactory": {
@@ -372,7 +372,7 @@
     "number": "54",
     "oppositeStation": "32TutrakanBlvdVocSchoolOfTransport",
     "smallText": "aka Brick Factory",
-    "langBG": "бул. „Тутракан“ № 19",
+    "langBG": "Бул. „Тутракан“ № 19",
     "smallTextBG": "Тухлена фабрика"
   },
   "32TutrakanBlvdVocSchoolOfTransport": {
@@ -380,7 +380,7 @@
     "number": "55",
     "oppositeStation": "19TutrakanBlvdBrickFactory",
     "smallText": "aka School of Transportation",
-    "langBG": "бул. „Тутракан“ № 32",
+    "langBG": "Бул. „Тутракан“ № 32",
     "smallTextBG": "Транспортно училище"
   },
   "EcontExpressShippingNorthNaporniTrabi": {
@@ -500,7 +500,7 @@
     "number": "71",
     "oppositeStation": "OlympBlock48",
     "smallText": "",
-    "langBG": "Олимп - блок 49",
+    "langBG": "Олимп - Блок 49",
     "smallTextBG": ""
   },
   "OlympBlock48": {
@@ -508,7 +508,7 @@
     "number": "72",
     "oppositeStation": "OlympBlock49",
     "smallText": "",
-    "langBG": "Олимп - блок 48",
+    "langBG": "Олимп - Блок 48",
     "smallTextBG": ""
   },
   "Block6": {
@@ -533,7 +533,7 @@
     "oppositeStation": "Block10",
     "smallText": "\"Dame Gruev\" str.",
     "langBG": "Блок 33",
-    "smallTextBG": "ул. „Даме Груев“"
+    "smallTextBG": "Ул. „Даме Груев“"
   },
   "Block10": {
     "displayName": "Block 10",
@@ -604,7 +604,7 @@
     "number": "84",
     "oppositeStation": "IrrigationSystems",
     "smallText": "",
-    "langBG": "бул. „Гоце Делчев“ № 54",
+    "langBG": "Бул. „Гоце Делчев“ № 54",
     "smallTextBG": ""
   },
   "SvirchevServiceEast": {
@@ -629,7 +629,7 @@
     "oppositeStation": "",
     "smallText": "148 \"Gotse Delchev\" blvd.",
     "langBG": "Паметник на Мара Манева",
-    "smallTextBG": "бул. „Гоце Делчев“ № 148"
+    "smallTextBG": "Бул. „Гоце Делчев“ № 148"
   },
   "BlockKremena": {
     "displayName": "Block \"Kremena\"",
@@ -693,7 +693,7 @@
     "oppositeStation": "Block302North",
     "smallText": "\"Filip Stanislavov\" str.",
     "langBG": "Блок 302 - Юг",
-    "smallTextBG": "ул. „Филип Станиславов“"
+    "smallTextBG": "Ул. „Филип Станиславов“"
   },
   "Block115North": {
     "displayName": "Block 115 - North",
@@ -724,7 +724,7 @@
     "number": "99",
     "oppositeStation": "Block401",
     "smallText": "Charodeyka Cemetery, Block 401 - East",
-    "langBG": "ул. „Филип Станиславов“",
+    "langBG": "Ул. „Филип Станиславов“",
     "smallTextBG": "Гробища кв. Чародейка, блок 401 - Изток"
   },
   "Block401": {
@@ -820,7 +820,7 @@
     "number": "111",
     "oppositeStation": "BlockBorimechka",
     "smallText": "",
-    "langBG": "ул. „Петрохан“ № 39",
+    "langBG": "Ул. „Петрохан“ № 39",
     "smallTextBG": ""
   },
   "Pastrina": {
@@ -1092,7 +1092,7 @@
     "number": "146",
     "oppositeStation": "",
     "smallText": "",
-    "langBG": "ул. „Юндола“ - Блок 7",
+    "langBG": "Ул. „Юндола“ - Блок 7",
     "smallTextBG": ""
   },
   "YundolaStrBlock16": {
@@ -1100,7 +1100,7 @@
     "number": "147",
     "oppositeStation": "",
     "smallText": "",
-    "langBG": "ул. „Юндола“ - Блок 16",
+    "langBG": "Ул. „Юндола“ - Блок 16",
     "smallTextBG": ""
   },
   "ChaykaWest": {
@@ -1116,7 +1116,7 @@
     "number": "149",
     "oppositeStation": "ShipbuildingHighSchool",
     "smallText": "",
-    "langBG": "ул. „Сент Уан“",
+    "langBG": "Ул. „Сент Уан“",
     "smallTextBG": ""
   },
   "StefanStambolov26": {
@@ -1124,7 +1124,7 @@
     "number": "150",
     "oppositeStation": "",
     "smallText": "",
-    "langBG": "бул. „Стефан Стамболов“ № 26",
+    "langBG": "Бул. „Стефан Стамболов“ № 26",
     "smallTextBG": ""
   },
   "StefanStambolov64": {
@@ -1132,7 +1132,7 @@
     "number": "151",
     "oppositeStation": "",
     "smallText": "",
-    "langBG": "бул. „Стефан Стамболов“ № 64",
+    "langBG": "Бул. „Стефан Стамболов“ № 64",
     "smallTextBG": ""
   },
   "BlockElectron": {
@@ -1149,7 +1149,7 @@
     "oppositeStation": "BlockElectron",
     "smallText": "\"Maria Luisa\" str., Block 202",
     "langBG": "Блок 33",
-    "smallTextBG": "ул. „Мария Луиза“, блок 202"
+    "smallTextBG": "Ул. „Мария Луиза“, блок 202"
   },
   "BlockAksakov": {
     "displayName": "Block \"Aksakov\"",
@@ -1172,7 +1172,7 @@
     "number": "156",
     "oppositeStation": "",
     "smallText": "Block \"Vela Piskova\"",
-    "langBG": "След бул. „Цар Освободител“ на бул. „Неофит Бозвели“",
+    "langBG": "След Бул. „Цар Освободител“ на бул. „Неофит Бозвели“",
     "smallTextBG": "Блок „Вела Пискова“"
   },
   "Malyovitsa1North": {
@@ -1212,7 +1212,7 @@
     "number": "161",
     "oppositeStation": "",
     "smallText": "",
-    "langBG": "Обръщалото - ул. „Мальовица“",
+    "langBG": "Обръщалото - Ул. „Мальовица“",
     "smallTextBG": ""
   },
   "OrgahimEast": {
@@ -1221,7 +1221,7 @@
     "oppositeStation": "OrgahimWest",
     "smallText": "\"Bulgaria\" blvd.",
     "langBG": "Оргахим - Изток",
-    "smallTextBG": "бул. „България“"
+    "smallTextBG": "Бул. „България“"
   },
   "OrgahimWest": {
     "displayName": "Orgahim - West",
@@ -1229,7 +1229,7 @@
     "oppositeStation": "OrgahimEast",
     "smallText": "\"Bulgaria\" blvd.",
     "langBG": "Оргахим - Запад",
-    "smallTextBG": "бул. „България“"
+    "smallTextBG": "Бул. „България“"
   },
   "ZEIMEast": {
     "displayName": "ZEIM - East",
@@ -1767,14 +1767,6 @@
     "langBG": "Образцов чифлик разклон - Север",
     "smallTextBG": ""
   },
-  "CharodeykaSupera": {
-    "displayName": "Charodeyka - Supera",
-    "number": "230_1",
-    "oppositeStation": "",
-    "smallText": "",
-    "langBG": "Чародейка - Супера",
-    "smallTextBG": ""
-  },
   "ForkForObraztsovChiflikSouth": {
     "displayName": "Fork for Obraztsov Chiflik - South",
     "number": "231",
@@ -2068,7 +2060,7 @@
     "number": "267",
     "oppositeStation": "NesebarStrEast",
     "smallText": "",
-    "langBG": "ул. „Несебър“ - Запад",
+    "langBG": "Ул. „Несебър“ - Запад",
     "smallTextBG": ""
   },
   "NesebarStrEast": {
@@ -2076,7 +2068,7 @@
     "number": "268",
     "oppositeStation": "NesebarStrWest",
     "smallText": "",
-    "langBG": "ул. „Несебър“ - Изток",
+    "langBG": "Ул. „Несебър“ - Изток",
     "smallTextBG": ""
   },
   "StrelbishtetoDolapite": {
@@ -2212,7 +2204,7 @@
     "number": "286",
     "oppositeStation": "",
     "smallText": "",
-    "langBG": "Магазин МЕТРО - паркинг",
+    "langBG": "Магазин МЕТРО - Паркинг",
     "smallTextBG": ""
   },
   "ZdravetsMarket": {

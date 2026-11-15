@@ -134,9 +134,9 @@
     {
       "id": "A20_PragaSqr",
       "displayName": "\"Praga\" Square - Terminus",
-      "smallText": "Devyatkata Station",
+      "smallText": "",
       "displayNameBG": "Обръщало - Площад „Прага“",
-      "smallTextBG": "Спирката на девятката",
+      "smallTextBG": "",
       "stops": [
         {
           "stationId": "ShipbuildingHighSchool",
