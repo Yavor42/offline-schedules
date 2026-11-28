@@ -1,5 +1,761 @@
 {
   "modifications": [
-    
+    {
+      "id": "change_mx0pwhnv",
+      "type": "DIVERSION",
+      "title": "Diversions due to winter weather",
+      "message": "Lines A10, A11, A15, A16A, A18, A27A, A28 and A33 are affected.",
+      "titleBG": "Пренасочвания поради зимна обстановка",
+      "messageBG": "Линии A10, A11, A15, A16A, A18, A27A, A28 и A33 са засегнати.",
+      "forDev": "",
+      "validityPeriod": {
+        "start": {
+          "year": 2026,
+          "month": 11,
+          "day": 28,
+          "hour": 16,
+          "minute": 30
+        },
+        "end": {
+          "year": 2026,
+          "month": 11,
+          "day": 28,
+          "hour": 23,
+          "minute": 59
+        }
+      },
+      "affectedEntities": {
+        "A11_MalyovitsaStr": {
+          "segments": [
+            {
+              "segmentId": "segment1",
+              "startStationId": "ViKPumpingStationWest",
+              "modifications": [
+                {
+                  "action": "ADDED",
+                  "affectedStations": [
+                    {
+                      "stationId": "Druzhba3Terminus",
+                      "offsetMinutes": 0
+                    }
+                  ]
+                }
+              ],
+              "previousStationOffsetMinutes": 2
+            },
+            {
+              "segmentId": "segment2",
+              "startStationId": "Malyovitsa2North",
+              "modifications": [
+                {
+                  "action": "CANCELLED",
+                  "affectedStations": [
+                    {
+                      "stationId": "Malyovitsa2North"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "segmentId": "segment3",
+              "startStationId": "Malyovitsa1North",
+              "modifications": [
+                {
+                  "action": "CANCELLED",
+                  "affectedStations": [
+                    {
+                      "stationId": "Malyovitsa1North"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "segmentId": "segment4",
+              "startStationId": "MalyovitsaStrTerminus",
+              "modifications": [
+                {
+                  "action": "CANCELLED",
+                  "affectedStations": [
+                    {
+                      "stationId": "MalyovitsaStrTerminus"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        "A11_Customs": {
+          "segments": [
+            {
+              "segmentId": "segment1",
+              "startStationId": "MalyovitsaStrTerminus",
+              "modifications": [
+                {
+                  "action": "CANCELLED",
+                  "affectedStations": [
+                    {
+                      "stationId": "MalyovitsaStrTerminus"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "segmentId": "segment2",
+              "startStationId": "Malyovitsa1South",
+              "modifications": [
+                {
+                  "action": "CANCELLED",
+                  "affectedStations": [
+                    {
+                      "stationId": "Malyovitsa1South"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "segmentId": "segment3",
+              "startStationId": "Malyovitsa2South",
+              "modifications": [
+                {
+                  "action": "CANCELLED",
+                  "affectedStations": [
+                    {
+                      "stationId": "Malyovitsa2South"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        "A10_PrelezaTerminus": {
+          "segments": [
+            {
+              "segmentId": "segment1",
+              "startStationId": "ZavoyaSouth",
+              "modifications": [
+                {
+                  "action": "CANCELLED",
+                  "affectedStations": [
+                    {
+                      "stationId": "ZavoyaSouth"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "segmentId": "segment2",
+              "startStationId": "BoroveteSouth",
+              "modifications": [
+                {
+                  "action": "CANCELLED",
+                  "affectedStations": [
+                    {
+                      "stationId": "BoroveteSouth"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "segmentId": "segment3",
+              "startStationId": "AkatsiiteSouth",
+              "modifications": [
+                {
+                  "action": "CANCELLED",
+                  "affectedStations": [
+                    {
+                      "stationId": "AkatsiiteSouth"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "segmentId": "segment4",
+              "startStationId": "PrelezaTerminus",
+              "modifications": [
+                {
+                  "action": "CANCELLED",
+                  "affectedStations": [
+                    {
+                      "stationId": "PrelezaTerminus"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        "A10_HouseOfCulture": {
+          "segments": [
+            {
+              "segmentId": "segment1",
+              "startStationId": "PrelezaTerminus",
+              "modifications": [
+                {
+                  "action": "CANCELLED",
+                  "affectedStations": [
+                    {
+                      "stationId": "PrelezaTerminus"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "segmentId": "segment2",
+              "startStationId": "AkatsiiteNorth",
+              "modifications": [
+                {
+                  "action": "CANCELLED",
+                  "affectedStations": [
+                    {
+                      "stationId": "AkatsiiteNorth"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "segmentId": "segment3",
+              "startStationId": "BoroveteNorth",
+              "modifications": [
+                {
+                  "action": "CANCELLED",
+                  "affectedStations": [
+                    {
+                      "stationId": "BoroveteNorth"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "segmentId": "segment4",
+              "startStationId": "ZavoyaNorth",
+              "modifications": [
+                {
+                  "action": "CANCELLED",
+                  "affectedStations": [
+                    {
+                      "stationId": "ZavoyaNorth"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        "A15_Strelbishteto": {
+          "segments": [
+            {
+              "segmentId": "segment1",
+              "startStationId": "NesebarStrWest",
+              "modifications": [
+                {
+                  "action": "CANCELLED",
+                  "affectedStations": [
+                    {
+                      "stationId": "NesebarStrWest"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "segmentId": "segment2",
+              "startStationId": "StrelbishtetoDolapite",
+              "modifications": [
+                {
+                  "action": "CANCELLED",
+                  "affectedStations": [
+                    {
+                      "stationId": "StrelbishtetoDolapite"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        "A15_Mototehnika": {
+          "segments": [
+            {
+              "segmentId": "segment1",
+              "startStationId": "StrelbishtetoDolapite",
+              "modifications": [
+                {
+                  "action": "CANCELLED",
+                  "affectedStations": [
+                    {
+                      "stationId": "StrelbishtetoDolapite"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "segmentId": "segment2",
+              "startStationId": "NesebarStrEast",
+              "modifications": [
+                {
+                  "action": "CANCELLED",
+                  "affectedStations": [
+                    {
+                      "stationId": "NesebarStrEast"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        "A16A_16thKilometreTerminus": {
+          "segments": [
+            {
+              "segmentId": "segment1",
+              "startStationId": "KPPWest",
+              "modifications": [
+                {
+                  "action": "CANCELLED",
+                  "affectedStations": [
+                    {
+                      "stationId": "KPPWest"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "segmentId": "segment2",
+              "startStationId": "9thKilometerWest",
+              "modifications": [
+                {
+                  "action": "CANCELLED",
+                  "affectedStations": [
+                    {
+                      "stationId": "9thKilometerWest"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "segmentId": "segment3",
+              "startStationId": "PetrolBaseEntranceNorth",
+              "modifications": [
+                {
+                  "action": "CANCELLED",
+                  "affectedStations": [
+                    {
+                      "stationId": "PetrolBaseEntranceNorth"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "segmentId": "segment4",
+              "startStationId": "PetrolBaseCentralNorth",
+              "modifications": [
+                {
+                  "action": "CANCELLED",
+                  "affectedStations": [
+                    {
+                      "stationId": "PetrolBaseCentralNorth"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "segmentId": "segment5",
+              "startStationId": "PetrolBaseObrashtalo",
+              "modifications": [
+                {
+                  "action": "CANCELLED",
+                  "affectedStations": [
+                    {
+                      "stationId": "PetrolBaseObrashtalo"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "segmentId": "segment6",
+              "startStationId": "PetrolBaseCentralSouth",
+              "modifications": [
+                {
+                  "action": "CANCELLED",
+                  "affectedStations": [
+                    {
+                      "stationId": "PetrolBaseCentralSouth"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "segmentId": "segment7",
+              "startStationId": "PetrolBaseEntranceSouth",
+              "modifications": [
+                {
+                  "action": "CANCELLED",
+                  "affectedStations": [
+                    {
+                      "stationId": "PetrolBaseEntranceSouth"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "segmentId": "segment8",
+              "startStationId": "16thKilometerTerminus",
+              "modifications": [
+                {
+                  "action": "CANCELLED",
+                  "affectedStations": [
+                    {
+                      "stationId": "16thKilometerTerminus"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        "A16A_RazpredelitelnaRailwayStation": {
+          "segments": [
+            {
+              "segmentId": "segment1",
+              "startStationId": "16thKilometerTerminus",
+              "modifications": [
+                {
+                  "action": "CANCELLED",
+                  "affectedStations": [
+                    {
+                      "stationId": "16thKilometerTerminus"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "segmentId": "segment2",
+              "startStationId": "9thKilometerEast",
+              "modifications": [
+                {
+                  "action": "CANCELLED",
+                  "affectedStations": [
+                    {
+                      "stationId": "9thKilometerEast"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "segmentId": "segment3",
+              "startStationId": "KPPEast",
+              "modifications": [
+                {
+                  "action": "CANCELLED",
+                  "affectedStations": [
+                    {
+                      "stationId": "KPPEast"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        "A18_Mototehnika": {
+          "segments": [
+            {
+              "segmentId": "segment1",
+              "startStationId": "Druzhba3Block48",
+              "modifications": [
+                {
+                  "action": "CANCELLED",
+                  "affectedStations": [
+                    {
+                      "stationId": "Druzhba3Block48"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "segmentId": "segment2",
+              "startStationId": "SvirchevServiceEast",
+              "modifications": [
+                {
+                  "action": "CANCELLED",
+                  "affectedStations": [
+                    {
+                      "stationId": "SvirchevServiceEast"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "segmentId": "segment3",
+              "startStationId": "IrrigationSystems",
+              "modifications": [
+                {
+                  "action": "CANCELLED",
+                  "affectedStations": [
+                    {
+                      "stationId": "IrrigationSystems"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        "A18_Block48": {
+          "segments": [
+            {
+              "segmentId": "segment1",
+              "startStationId": "54GotseDelchevBlvd",
+              "modifications": [
+                {
+                  "action": "CANCELLED",
+                  "affectedStations": [
+                    {
+                      "stationId": "54GotseDelchevBlvd"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "segmentId": "segment2",
+              "startStationId": "SvirchevServiceWest",
+              "modifications": [
+                {
+                  "action": "CANCELLED",
+                  "affectedStations": [
+                    {
+                      "stationId": "SvirchevServiceWest"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "segmentId": "segment3",
+              "startStationId": "Druzhba3Block48",
+              "modifications": [
+                {
+                  "action": "CANCELLED",
+                  "affectedStations": [
+                    {
+                      "stationId": "Druzhba3Block48"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        "A27A_Block48": {
+          "segments": [
+            {
+              "segmentId": "segment1",
+              "startStationId": "54GotseDelchevBlvd",
+              "modifications": [
+                {
+                  "action": "CANCELLED",
+                  "affectedStations": [
+                    {
+                      "stationId": "54GotseDelchevBlvd"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "segmentId": "segment2",
+              "startStationId": "SvirchevServiceWest",
+              "modifications": [
+                {
+                  "action": "CANCELLED",
+                  "affectedStations": [
+                    {
+                      "stationId": "SvirchevServiceWest"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "segmentId": "segment3",
+              "startStationId": "Druzhba3Block48",
+              "modifications": [
+                {
+                  "action": "CANCELLED",
+                  "affectedStations": [
+                    {
+                      "stationId": "Druzhba3Block48"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        "A27A_26TutrakanBlvd": {
+          "segments": [
+            {
+              "segmentId": "segment1",
+              "startStationId": "Druzhba3Block48",
+              "modifications": [
+                {
+                  "action": "CANCELLED",
+                  "affectedStations": [
+                    {
+                      "stationId": "Druzhba3Block48"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "segmentId": "segment2",
+              "startStationId": "SvirchevServiceEast",
+              "modifications": [
+                {
+                  "action": "CANCELLED",
+                  "affectedStations": [
+                    {
+                      "stationId": "SvirchevServiceEast"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "segmentId": "segment3",
+              "startStationId": "IrrigationSystems",
+              "modifications": [
+                {
+                  "action": "CANCELLED",
+                  "affectedStations": [
+                    {
+                      "stationId": "IrrigationSystems"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        "A28_Block48": {
+          "segments": [
+            {
+              "segmentId": "segment1",
+              "startStationId": "54GotseDelchevBlvd",
+              "modifications": [
+                {
+                  "action": "CANCELLED",
+                  "affectedStations": [
+                    {
+                      "stationId": "54GotseDelchevBlvd"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "segmentId": "segment2",
+              "startStationId": "SvirchevServiceWest",
+              "modifications": [
+                {
+                  "action": "CANCELLED",
+                  "affectedStations": [
+                    {
+                      "stationId": "SvirchevServiceWest"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "segmentId": "segment3",
+              "startStationId": "Druzhba3Block48",
+              "modifications": [
+                {
+                  "action": "CANCELLED",
+                  "affectedStations": [
+                    {
+                      "stationId": "Druzhba3Block48"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        "A28_KEROS": {
+          "segments": [
+            {
+              "segmentId": "segment1",
+              "startStationId": "Druzhba3Block48",
+              "modifications": [
+                {
+                  "action": "CANCELLED",
+                  "affectedStations": [
+                    {
+                      "stationId": "Druzhba3Block48"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "segmentId": "segment2",
+              "startStationId": "SvirchevServiceEast",
+              "modifications": [
+                {
+                  "action": "CANCELLED",
+                  "affectedStations": [
+                    {
+                      "stationId": "SvirchevServiceEast"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "segmentId": "segment3",
+              "startStationId": "IrrigationSystems",
+              "modifications": [
+                {
+                  "action": "CANCELLED",
+                  "affectedStations": [
+                    {
+                      "stationId": "IrrigationSystems"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    }
   ]
 }

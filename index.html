@@ -223,10 +223,10 @@ const badge=l=>`<span class="badge" style="background:${esc(l.color||'#4d83ff')}
 const eta=d=>d<=0?$t('now'):d<60?$t('{0} min',d):$t('{0}h {1}m',Math.floor(d/60),pad(d%60));
 // turnaround check: minutes between a vehicle of line l finishing a trip and the very next departure it can take; null unless 0-5
 // lines with <=3 directions: the vehicle continues on another direction of the line; more directions: match by terminus (or its opposite platform)
-const turnGap=(l,d,t,o)=>{const D=l.directions,m=ov(t),sid=d.stops[0].stationId,op=oppOf(sid),S=new Set([sid,...(op.ok?[op.id]:[])]),dirs=D.length<=3;let best=null;
+const turnGap=(l,d,t,o)=>{const D=l.directions,m=ov(t),sid=d.stops[d.start??0].stationId,op=oppOf(sid),S=new Set([sid,...(op.ok?[op.id]:[])]),dirs=D.length<=3;let best=null;
   const deps=ok=>D.filter(ok).flatMap(y=>sched(y,o).lts.map(ov));
   D.forEach(x=>{const from=dirs?x!==d||D.length===1:S.has(x.stops[x.term].stationId);if(!from)return;
-    const pool=deps(dirs?y=>D.length===1||y!==x:y=>S.has(y.stops[0].stationId));
+    const pool=deps(dirs?y=>D.length===1||y!==x:y=>S.has(y.stops[y.start??0].stationId));
     sched(x,o).lts.forEach(a=>{const ar=ov(a)+x.tot,g=m-ar;if(g<0||g>5||pool.some(z=>z>=ar&&z<m))return;if(best===null||g<best)best=g})});
   return best};
 const dirLine=new Map();   // direction -> its line (for schedule overrides)
@@ -261,7 +261,7 @@ async function load(){
     s.stationId=fixId(s.stationId);
     if(!stations[s.stationId])missing.add(s.stationId)})));
   lines.forEach(l=>l.directions.forEach(d=>Object.values(d.schedules).forEach(a=>a.length&&(dayStart=Math.min(dayStart,...a.map(toMin))))));
-  lines.forEach(l=>l.directions.forEach(d=>{d.s0=d.stops;let c=0;d.c0=d.stops.map(s=>{const v=c;c+=s.offsetMinutes;return v})}));   // original route kept; d.stops/cum/term/tot are the effective (diverted) route
+  lines.forEach(l=>l.directions.forEach(d=>{d.s0=d.stops;d.start=0;let c=0;d.c0=d.stops.map(s=>{const v=c;c+=s.offsetMinutes;return v})}));   // original route kept; d.stops/cum/term/tot are the effective (diverted) route
   baseLines=lines;syncMods(true);
   const aj=await ap;SYN=(Array.isArray(aj.groups)?aj.groups:[]).map(g=>[].concat(g).map(sn).filter(Boolean)).filter(g=>g.length>1);
   LINKS=parseLinks(await kp);parseTP(await tpp);
@@ -298,9 +298,9 @@ function openDirSearch(){
   const qi=o.querySelector('input'),vl=o.querySelector('.vl'),items=lines.flatMap(l=>l.directions.map(d=>({l,d,h:dirHay(l,d)})));
   const dRank=(x,q)=>{const t=sn(q),tk=t.split(' ').filter(Boolean),ln=sn(x.l.displayName);return Math.min(ln===t?0:ln.startsWith(t)?1:9,rankName(sn(dnm(x.d)||sname(x.d.stops[x.d.term].stationId)),t,tk,q))};
   const dNote=(x,q)=>{const f=qpred(q),d=x.d,ls=d.stops[d.term].stationId,st=stations[ls]||{},o=lang==='bg'?[d.displayName,d.smallText,st.displayName,st.smallText]:[d.displayNameBG,d.smallTextBG,st.langBG,st.smallTextBG];
-    if(f(sn([x.l.displayName,dnm(d)||sname(ls),dsm(d),sname(d.stops[0].stationId)].join(' '))))return '';return [...als(d),...als(st),sname(ls),...o].find(z=>z&&f(sn(z)))||''};
+    if(f(sn([x.l.displayName,dnm(d)||sname(ls),dsm(d),sname(d.stops[d.start??0].stationId)].join(' '))))return '';return [...als(d),...als(st),sname(ls),...o].find(z=>z&&f(sn(z)))||''};
   const draw=()=>{const v=qi.value,f=qpred(v);let r=items.filter(x=>f(x.h));if(sn(v))r=r.map(x=>[x,dRank(x,v)]).sort((a,b)=>a[1]-b[1]).map(x=>x[0]);
-    vl.innerHTML=r.map(x=>`<button class="dr" data-l="${esc(x.l.id)}" data-d="${esc(x.d.id)}">${badge(x.l)}<div class="grow"><div>${dlab(x.d)}</div><div class="s">${$h('from {0}',sname(x.d.stops[0].stationId))}</div>${sn(v)&&dNote(x,v)?`<div class="s">${$h('matches: {0}',dNote(x,v))}</div>`:''}</div></button>`).join('')||`<div class="empty">${$h('No directions match')}</div>`};
+    vl.innerHTML=r.map(x=>`<button class="dr" data-l="${esc(x.l.id)}" data-d="${esc(x.d.id)}">${badge(x.l)}<div class="grow"><div>${dlab(x.d)}</div><div class="s">${$h('from {0}',sname(x.d.stops[x.d.start??0].stationId))}</div>${sn(v)&&dNote(x,v)?`<div class="s">${$h('matches: {0}',dNote(x,v))}</div>`:''}</div></button>`).join('')||`<div class="empty">${$h('No directions match')}</div>`};
   qi.oninput=draw;draw();
   o.onclick=e=>{const b=e.target.closest('[data-d]');if(b){o.remove();go({v:'trip',l:b.dataset.l,d:b.dataset.d})}else if(!e.target.closest('.vpb'))o.remove()};
   qi.focus()}
@@ -474,7 +474,7 @@ function parseLinks(t){try{const j=JSON.parse(t.replace(/\}\s*\{/g,'},{').replac
 function buildTracking(){
   const o0=now()<dayStart?-1:0,base=new Date();base.setHours(0,0,0,0);base.setDate(base.getDate()+o0);
   const deps=[],at=new Map(),idx=new Map(),pool=new Map(),en=[],V=[],early=m=>m<420||m>=1290;
-  lines.forEach((l,li)=>l.directions.forEach((d,di)=>{const s=d.stops[0].stationId,e=d.stops[d.term].stationId;sched(d,o0).lts.forEach(t=>{const m=ov(t),x={l,li,d,di,t,m,a:m+d.tot,s,e};deps.push(x);(idx.get(s)||idx.set(s,[]).get(s)).push(x)})}));
+  lines.forEach((l,li)=>l.directions.forEach((d,di)=>{const s=d.stops[d.start??0].stationId,e=d.stops[d.term].stationId;sched(d,o0).lts.forEach(t=>{const m=ov(t),x={l,li,d,di,t,m,a:m+d.tot,s,e};deps.push(x);(idx.get(s)||idx.set(s,[]).get(s)).push(x)})}));
   deps.sort((x,y)=>x.m-y.m||x.li-y.li||x.di-y.di);
   const hw=new Map();   // per line: a wait counts as a break from max(25 min, 3/4 of its usual headway)
   lines.forEach(l=>{const g=[];l.directions.forEach(d=>{const a=sched(d,o0).lts.map(ov);for(let i=1;i<a.length;i++)if(a[i]>a[i-1])g.push(a[i]-a[i-1])});g.sort((x,y)=>x-y);hw.set(l,Math.max(BRK,.75*(g[g.length>>1]||0)))});
@@ -500,7 +500,7 @@ function buildTracking(){
   const key=v=>{const t=v.trips[0];return [t.li,0,t.s]};   // numbering starts at the first line, earliest departure first
   V.sort((x,y)=>{const a=key(x),b=key(y);return a[0]-b[0]||a[1]-b[1]||a[2]-b[2]});V.forEach((v,i)=>v.id=i+1);
   return{V,at,base,chg:V.reduce((n,v)=>n+v.trips.filter(t=>t.chg).length,0)}}
-const trkRows=d=>{let c=0;const r=[];d.stops.slice(0,d.term+1).forEach(x=>{if(!x.x)r.push({n:sname(x.stationId),c});c+=x.offsetMinutes||0});const f=d.tot&&c?d.tot/c:1;r.forEach(x=>x.c*=f);return r};
+const trkRows=d=>{let c=0;const r=[];d.stops.slice(d.start??0,d.term+1).forEach(x=>{if(!x.x)r.push({n:sname(x.stationId),c});c+=x.offsetMinutes||0});const f=d.tot&&c?d.tot/c:1;r.forEach(x=>x.c*=f);return r};
 const trkBtns=(d,q,yd)=>{if(q.x||-yd!==(now()<dayStart?-1:0))return '';const a=buildTracking().at.get(d.id+'|'+q.t);if(!a)return '';
   return `<div class="sub" style="text-align:center;margin:0 0 24px;font-size:13px">${a.map((h,k)=>`<button class="clr" style="padding:0" data-trk="${esc(d.id)}|${q.t}|${k}">${a.length>1?$h('Track #{0}',h.v.id):$h('Track')}</button>`).join(' · ')}</div>`};
 function openTracking(key){
@@ -608,26 +608,27 @@ async function loadNotices(){
 let mods=[],modErrs=[],modRaw='',modVer=0,mkey='';
 const MTY={REDUCED_SERVICE:'red',ADDITIONAL_SERVICE:'free',CANCELLATION:'red',DIVERSION:'ovr',SPECIAL:'free'};
 const hm=t=>{const m=/^(\d{1,2}):(\d{2})$/.exec(String(t).trim());return m&&+m[1]<48&&+m[2]<60?pad(+m[1])+':'+m[2]:null};
-// effective route of direction d with the active diversions act applied. Items keep every original stop; CANCELLED ones are flagged (x), ADDED ones inserted after the segment's start station (add).
-// previousStationOffsetMinutes = minutes from the start station to the next kept stop. The last kept stop is the terminus (its own offset is ignored = 0).
+// Effective route of direction d with active diversions applied. startStationId is the FIRST station in the affected segment (inclusive); it may itself be cancelled. Added stops are inserted immediately after it.
+// previousStationOffsetMinutes overrides the run from the last kept stop at/before the affected segment to the next kept stop. The last kept stop is the terminus (its own offset is ignored = 0).
 function buildRoute(d,act,E){
   const it=d.s0.map(s=>({stationId:s.stationId,raw:s.offsetMinutes}));
   act.forEach(m=>(m.div[d.id]||[]).forEach(sg=>{
-    const w=x=>E&&E(`${m.id}: ${d.id}, segment ${sg.id}: ${x}`),a=it.findIndex(x=>x.stationId===sg.start&&!x.x);
+    const w=x=>E&&E(`${m.id}: ${d.id}, segment ${sg.id}: ${x}`),a=it.findIndex(x=>x.stationId===sg.start);
     if(a<0)return w(`startStationId ${sg.start} is not on the line`);
-    let pos=a+1;
+    let pos=a+1,jump=null;
     sg.mods.forEach(mo=>{
-      if(mo.action==='CANCELLED')mo.stations.forEach(sid=>{const k=it.findIndex((x,j)=>j>a&&x.stationId===sid&&!x.x);if(k<0)w(`${sid} is not on the line after ${sg.start}`);else it[k].x=m});
+      if(mo.action==='CANCELLED')mo.stations.forEach(sid=>{const k=it.findIndex((x,j)=>j>=a&&x.stationId===sid&&!x.x);if(k<0)w(`${sid} is not on the line at or after ${sg.start}`);else it[k].x=m});
       else{const ins=mo.stations.map(x=>({stationId:x.id,raw:x.off,add:m}));it.splice(pos,0,...ins);pos+=ins.length}
-      if(mo.prev!=null)it[a].jump=mo.prev})}));
+      if(mo.prev!=null)jump=mo.prev});
+    if(jump!=null){let p=a;while(p>=0&&it[p].x)p--;if(p>=0)it[p].jump=jump}}));
   const cum=[];let p=-1;
-  it.forEach((x,k)=>{if(k===0)cum[0]=0;else{const dp=cum[k-1]+it[k-1].raw;cum[k]=x.x||p<0?dp:cum[p]+(it[p].jump??(dp-cum[p]))}if(!x.x)p=k});
-  let term=it.length-1;while(term>0&&it[term].x)term--;
-  return{stops:it.map(x=>({stationId:x.stationId,offsetMinutes:x.raw,x:x.x,add:x.add})),cum,term,tot:cum[term]}}
+  it.forEach((x,k)=>{if(k===0)cum[0]=0;else{const dp=cum[k-1]+it[k-1].raw;cum[k]=p<0?0:x.x?dp:cum[p]+(it[p].jump??(dp-cum[p]))}if(!x.x)p=k});
+  const start=Math.max(0,it.findIndex(x=>!x.x));let term=it.length-1;while(term>start&&it[term].x)term--;
+  return{stops:it.map(x=>({stationId:x.stationId,offsetMinutes:x.raw,x:x.x,add:x.add})),cum,start,term,tot:cum[term]}}
 function applyRoute(d,t){
   const act=mods.filter(m=>m.ty==='DIVERSION'&&t>=m.st&&t<m.en&&m.div[d.id]);
-  if(!act.length){d.stops=d.s0;d.cum=d.c0;d.term=d.s0.length-1;d.tot=d.c0[d.term];return}
-  const r=buildRoute(d,act);d.stops=r.stops;d.cum=r.cum;d.term=r.term;d.tot=r.tot}
+  if(!act.length){d.stops=d.s0;d.cum=d.c0;d.start=0;d.term=d.s0.length-1;d.tot=d.c0[d.term];return}
+  const r=buildRoute(d,act);d.stops=r.stops;d.cum=r.cum;d.start=r.start;d.term=r.term;d.tot=r.tot}
 // rebuild lines (base + active special lines), diverted routes and the station index; true when something changed
 function syncMods(force){
   const t=Date.now(),act=mods.filter(m=>(m.ty==='DIVERSION'||m.ty==='SPECIAL')&&t>=m.st&&t<m.en).map(m=>m.id).join(',');
@@ -681,7 +682,7 @@ function prepMods(raw){
           if(!Array.isArray(d.stops)||!d.stops.length||d.stops.some(z=>!Number.isFinite(+z?.offsetMinutes))){E(`${tag}: stops need stationId and numeric offsetMinutes`);return}
           const D={id:did,displayName:String(d.displayName||''),smallText:String(d.smallText||''),displayNameBG:String(d.displayNameBG||''),smallTextBG:String(d.smallTextBG||''),aliases:als(d),stops:d.stops.map(z=>({stationId:stn(z.stationId),offsetMinutes:+z.offsetMinutes})),schedules:{workday:[],holiday:[]}};
           ['workday','holiday'].forEach(dy=>D.schedules[dy]=[].concat(d.schedules?.[dy]||[]).map(t=>{const h=hm(t);if(!h)E(`${tag}: invalid time "${t}"`);return h}).filter(Boolean).sort((a,b)=>ov(a)-ov(b)));
-          D.s0=D.stops;let c=0;D.c0=D.stops.map(z=>{const v=c;c+=z.offsetMinutes;return v});
+          D.s0=D.stops;D.start=0;let c=0;D.c0=D.stops.map(z=>{const v=c;c+=z.offsetMinutes;return v});
           L.directions.push(D);o.dirs.add(did);D.stops.forEach(z=>o.stn.add(z.stationId))});
         if(L.directions.length)o.line=L;else E('no valid directions')}
       if(!o.line){er.forEach(x=>{modErrs.push(x);console.error('Modification error:',x)});return}}
@@ -717,7 +718,7 @@ routes(){
   return{t:$t('Routes'),h:(fv.length?`<h2>${$h('Favorite lines')}</h2><div class="grid">${fv.map(bd).join('')}</div>`:'')+(order.filter(k=>g[k]).map(k=>`<h2>${nm[k]||esc(k)}</h2><div class="grid">${g[k].map(bd).join('')}</div>`).join('')||`<div class="empty">${$h('No routes found')}</div>`)+`<button class="clrfav" id="clrfl" ${fv.length?'':'disabled'}>${$h('Clear favorite lines')}</button>`,after(){$('#clrfl').onclick=()=>{if(favLines.size&&confirm($t('Clear all favorite lines?'))){favLines.clear();saveFavLines();render(history.state)}}}}},
 dirs(s){
   const l=lines.find(x=>x.id===s.l);
-  return{t:ltitle(l),h:`<h2>${$h('Choose direction')}</h2>`+`<div class="dn">${mHtml(m=>mLine(m,l))}${nHtml(n=>nLine(n,l))}</div>`+l.directions.map(d=>{const ls=d.stops[d.term].stationId,nm=dnm(d)||sname(ls),sx=d.displayName?dsm(d):ssm(ls);return`<button class="row" data-go='${JSON.stringify({v:'trip',l:l.id,d:d.id})}'>${badge(l)}<div class="grow"><div class="t">${nmw(esc(nm),sx?esc(sx):'')}</div><div class="s">${$h('from {0}',sname(d.stops[0].stationId))}</div></div>›</button>`}).join('')}},
+  return{t:ltitle(l),h:`<h2>${$h('Choose direction')}</h2>`+`<div class="dn">${mHtml(m=>mLine(m,l))}${nHtml(n=>nLine(n,l))}</div>`+l.directions.map(d=>{const ls=d.stops[d.term].stationId,nm=dnm(d)||sname(ls),sx=d.displayName?dsm(d):ssm(ls);return`<button class="row" data-go='${JSON.stringify({v:'trip',l:l.id,d:d.id})}'>${badge(l)}<div class="grow"><div class="t">${nmw(esc(nm),sx?esc(sx):'')}</div><div class="s">${$h('from {0}',sname(d.stops[d.start??0].stationId))}</div></div>›</button>`}).join('')}},
 trip(s){
   const l=lines.find(x=>x.id===s.l),d=l.directions.find(x=>x.id===s.d),tot=d.tot;
   // target = most recently departed trip still running (not yet at terminus), else next upcoming, else last of the day; cancelled departures are skipped
@@ -741,7 +742,7 @@ trip(s){
   <div class="nav" style="margin-top:10px"><button data-i="${i-1}" data-lp="0" ${one||i<1?'disabled':''}>‹ ${$h('Previous')}</button><button data-i="${i+1}" data-lp="${sc.length-1}" ${one||i>=sc.length-1?'disabled':''}>${$h('Next')} ›</button></div>
   <div style="position:relative"><div class="nav sm"><button data-pk ${one?'disabled':''}>${$h('Choose a departure…')} ▾</button></div>${menu}</div></div>
   ${nbs}<div class="uph"><h2>${$h('Stops')}</h2>${(g=>g!=null?`<div class="dly${g>2?' y':''}" style="margin:0 4px 8px 0">⚠ ${$h('This departure may be delayed')}</div>`:'')(q.x?null:turnGap(l,d,q.t,yd?-1:0))}</div><div style="--c:${esc(l.color)}">${d.stops.map((st,k)=>{const m=dep+d.cum[k],sx=q.x||st.x,ds=sx?'':dstat(lts.map(x=>fmt(toMin(x)+d.cum[k])),fmt(m));
-  return`<button class="st${m<n?' past':''}${k===0?' s0':''}${k===d.term?' sN':''}${k>d.term?' aft':''}${sx?' sx':''}" data-go='${JSON.stringify({v:'station',id:st.stationId})}'><span class="tm${ds?' w-'+ds:''}">${fmt(m)}</span><span class="dot"></span><span class="nm">${st.add?'<b class="pl">+</b>':''}${snm(st.stationId)}</span></button>`}).join('')}</div><div class="sub" style="text-align:center;margin:14px 0 4px;font-size:13px">${(one?$h('Only one departure today'):$h('Departure {0} of {1}',i+1,sc.length))+' · '+(ns===1?$h('{0} stop',ns):$h('{0} stops',ns))}</div>${trkBtns(d,q,yd)}`,after(){const m=$('.pk'),c=m&&m.querySelector('.cur');if(c)m.scrollTop=c.offsetTop-m.clientHeight/2+c.offsetHeight/2}}},
+  return`<button class="st${m<n?' past':''}${k===(d.start??0)?' s0':''}${k===d.term?' sN':''}${k>d.term?' aft':''}${sx?' sx':''}" data-go='${JSON.stringify({v:'station',id:st.stationId})}'><span class="tm${ds?' w-'+ds:''}">${fmt(m)}</span><span class="dot"></span><span class="nm">${st.add?'<b class="pl">+</b>':''}${snm(st.stationId)}</span></button>`}).join('')}</div><div class="sub" style="text-align:center;margin:14px 0 4px;font-size:13px">${(one?$h('Only one departure today'):$h('Departure {0} of {1}',i+1,sc.length))+' · '+(ns===1?$h('{0} stop',ns):$h('{0} stops',ns))}</div>${trkBtns(d,q,yd)}`,after(){const m=$('.pk'),c=m&&m.querySelector('.cur');if(c)m.scrollTop=c.offsetTop-m.clientHeight/2+c.offsetHeight/2}}},
 map(s){const k=s.k==='street'?'street':'transit';return{t:k==='street'?$t('Street map'):$t('Transit map'),h:`<div id="map"></div><div id="mapm" class="sortm" hidden><button data-k="transit">${$h('Transit map')}<span class="tk">${k==='transit'?'✓':''}</span></button><button data-k="street">${$h('Street map')}<span class="tk">${k==='street'?'✓':''}</span></button></div><div id="mapo" class="menu mapo" hidden><h3>${$h('Stations')}</h3><label class="chk"><input type="checkbox" id="mnl" ${showNoLines?'checked':''}>${$h('Show stations with no lines')}</label><label class="chk"><input type="checkbox" id="mfo" ${mapFavOnly?'checked':''}>${$h('Show only favorite stations')}</label></div>`,after:k==='street'?initStreet:initMap}},
 search(){
   return{t:$t('Stations'),h:`<div class="sw"><input id="q" type="search" placeholder="${$h('Station name or ID')}" autocomplete="off" autocapitalize="off" spellcheck="false" value="${esc(q)}"><button type="button" id="qx" aria-label="${$h('Clear')}" ${q?'':'hidden'}>✕</button></div><div id="sortm" class="sortm" hidden><button data-s="name">${$h('Name')}<span class="tk"></span></button><button data-s="id">${$h('ID')}<span class="tk"></span></button></div><div id="res"></div><div id="spg"></div><button class="clrfav" id="clrfav">${$h('Clear favorites')}</button>`,after(){
