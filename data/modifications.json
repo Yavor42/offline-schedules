@@ -57,7 +57,7 @@
               "segmentId": 1,
               "modifications": [
                 {
-                  "startStationID": "ViKPumpingStationEast",
+                  "startStationId": "ViKPumpingStationWest",
                   "action": "CANCELLED",
                   "previousStationOffsetMinutes": 2,
                   "affectedStations": [
@@ -73,7 +73,7 @@
                   ]
                 },
                 {
-                  "startStationID": "ViKPumpingStationEast",
+                  "startStationId": "ViKPumpingStationWest",
                   "action": "ADDED",
                   "previousStationOffsetMinutes": 2,
                   "affectedStations": [
@@ -93,7 +93,7 @@
               "segmentId": 1,
               "modifications": [
                 {
-                  "startStationID": "LeventaNorth",
+                  "startStationId": "ViKPumpingStationEast",
                   "action": "CANCELLED",
                   "previousStationOffsetMinutes": 2,
                   "affectedStations": [
@@ -109,7 +109,7 @@
                   ]
                 },
                 {
-                  "startStationID": "LeventaSouth",
+                  "startStationId": "ViKPumpingStationEast",
                   "action": "ADDED",
                   "previousStationOffsetMinutes": 2,
                   "affectedStations": [
