@@ -93,7 +93,7 @@
               "segmentId": 1,
               "modifications": [
                 {
-                  "startStationID": "ViKPumpingStationWest",
+                  "startStationID": "LeventaNorth",
                   "action": "CANCELLED",
                   "previousStationOffsetMinutes": 2,
                   "affectedStations": [
@@ -109,7 +109,7 @@
                   ]
                 },
                 {
-                  "startStationID": "ViKPumpingStationWest",
+                  "startStationID": "LeventaSouth",
                   "action": "ADDED",
                   "previousStationOffsetMinutes": 2,
                   "affectedStations": [
