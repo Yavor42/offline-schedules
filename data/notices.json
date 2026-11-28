@@ -5,10 +5,10 @@
       "id": "info1",
       "type": "INFORMATION",
       "forDev": "1. GENERAL INFORMATION (Banner message)",
-      "title": "Difficulties due to snowfall",
-	  "titleBG": "Затруднения в движението поради снеговалеж",
+      "title": "Service difficulties",
+	    "titleBG": "Затруднения в движението",
       "message": "Delays are likely due to the snowfall.",
-	  "messageBG": "Възможни са закъснения поради снеговалеж.",
+ 	    "messageBG": "Възможни са закъснения поради снеговалеж.",
       "validityPeriod": {
         "start": {
           "year": 2026,
