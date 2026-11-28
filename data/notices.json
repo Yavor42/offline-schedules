@@ -1,34 +1,35 @@
 {
-  "updatedAt": "2026-10-28T16:05:53Z",
+  "updatedAt": "2026-11-28T15:45:21Z",
   "notices": [
     {
-      "id": "override1",
-      "type": "SCHEDULE_OVERRIDE",
-      "forDev": "2. SCHEDULE OVERRIDE (Forces holiday schedule instead of workday)",
-      "title": "Test",
-      "message": "Test",
+      "id": "info1",
+      "type": "INFORMATION",
+      "forDev": "1. GENERAL INFORMATION (Banner message)",
+      "title": "Difficulties due to snowfall",
+	  "titleBG": "Затруднения в движението поради снеговалеж",
+      "message": "Delays are likely due to the snowfall.",
+	  "messageBG": "Възможни са закъснения поради снеговалеж.",
       "validityPeriod": {
         "start": {
           "year": 2026,
-          "month": 10,
-          "day": 31,
-          "hour": 1,
+          "month": 11,
+          "day": 28,
+          "hour": 11,
           "minute": 0
         },
         "end": {
           "year": 2026,
           "month": 11,
-          "day": 1,
-          "hour": 1,
-          "minute": 0
+          "day": 30,
+          "hour": 23,
+          "minute": 59
         }
       },
       "affectedEntities": {
         "lineID": [
           "*"
         ]
-      },
-      "overrideScheduleType": "holiday"
+      }
     }
   ]
 }

@@ -88,11 +88,11 @@
           "offsetMinutes": 1
         },
         {
-          "stationId": "SrednaKulaTheTriangleEast",
+          "stationId": "SrednaKulaTheTriangleWest",
           "offsetMinutes": 1
         },
         {
-          "stationId": "AsphaltBaseEast",
+          "stationId": "AsphaltBaseWest",
           "offsetMinutes": 0
         }
       ],
@@ -135,11 +135,11 @@
       "smallTextBG": "",
       "stops": [
         {
-          "stationId": "AsphaltBaseWest",
+          "stationId": "AsphaltBaseEast",
           "offsetMinutes": 1
         },
         {
-          "stationId": "SrednaKulaTheTriangleWest",
+          "stationId": "SrednaKulaTheTriangleEast",
           "offsetMinutes": 1
         },
         {
