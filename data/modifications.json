@@ -1,258 +1,30 @@
 {
   "modifications": [
     {
-      "id": "change_mx0pwhnv",
+      "id": "change_mx0pwhn2",
       "type": "DIVERSION",
       "title": "Diversions due to winter weather",
-      "message": "Lines A10, A11, A15, A16A, A18, A27A, A28 and A33 are affected.",
+      "message": "As of 06:00 lines A15, A16A, A18, A27A, A28 and A33 are affected.",
       "titleBG": "Пренасочвания поради зимна обстановка",
-      "messageBG": "Линии A10, A11, A15, A16A, A18, A27A, A28 и A33 са засегнати.",
+      "messageBG": "Към 06:00 линии A15, A16A, A18, A27A, A28 и A33 са засегнати.",
       "forDev": "",
       "validityPeriod": {
         "start": {
           "year": 2026,
           "month": 11,
-          "day": 28,
-          "hour": 16,
-          "minute": 30
+          "day": 29,
+          "hour": 0,
+          "minute": 0
         },
         "end": {
           "year": 2026,
           "month": 11,
-          "day": 28,
+          "day": 29,
           "hour": 23,
           "minute": 59
         }
       },
       "affectedEntities": {
-        "A11_MalyovitsaStr": {
-          "segments": [
-            {
-              "segmentId": "segment1",
-              "startStationId": "ViKPumpingStationWest",
-              "modifications": [
-                {
-                  "action": "ADDED",
-                  "affectedStations": [
-                    {
-                      "stationId": "Druzhba3Terminus",
-                      "offsetMinutes": 0
-                    }
-                  ]
-                }
-              ],
-              "previousStationOffsetMinutes": 2
-            },
-            {
-              "segmentId": "segment2",
-              "startStationId": "Malyovitsa2North",
-              "modifications": [
-                {
-                  "action": "CANCELLED",
-                  "affectedStations": [
-                    {
-                      "stationId": "Malyovitsa2North"
-                    }
-                  ]
-                }
-              ]
-            },
-            {
-              "segmentId": "segment3",
-              "startStationId": "Malyovitsa1North",
-              "modifications": [
-                {
-                  "action": "CANCELLED",
-                  "affectedStations": [
-                    {
-                      "stationId": "Malyovitsa1North"
-                    }
-                  ]
-                }
-              ]
-            },
-            {
-              "segmentId": "segment4",
-              "startStationId": "MalyovitsaStrTerminus",
-              "modifications": [
-                {
-                  "action": "CANCELLED",
-                  "affectedStations": [
-                    {
-                      "stationId": "MalyovitsaStrTerminus"
-                    }
-                  ]
-                }
-              ]
-            }
-          ]
-        },
-        "A11_Customs": {
-          "segments": [
-            {
-              "segmentId": "segment1",
-              "startStationId": "MalyovitsaStrTerminus",
-              "modifications": [
-                {
-                  "action": "CANCELLED",
-                  "affectedStations": [
-                    {
-                      "stationId": "MalyovitsaStrTerminus"
-                    }
-                  ]
-                }
-              ]
-            },
-            {
-              "segmentId": "segment2",
-              "startStationId": "Malyovitsa1South",
-              "modifications": [
-                {
-                  "action": "CANCELLED",
-                  "affectedStations": [
-                    {
-                      "stationId": "Malyovitsa1South"
-                    }
-                  ]
-                }
-              ]
-            },
-            {
-              "segmentId": "segment3",
-              "startStationId": "Malyovitsa2South",
-              "modifications": [
-                {
-                  "action": "CANCELLED",
-                  "affectedStations": [
-                    {
-                      "stationId": "Malyovitsa2South"
-                    }
-                  ]
-                }
-              ]
-            }
-          ]
-        },
-        "A10_PrelezaTerminus": {
-          "segments": [
-            {
-              "segmentId": "segment1",
-              "startStationId": "ZavoyaSouth",
-              "modifications": [
-                {
-                  "action": "CANCELLED",
-                  "affectedStations": [
-                    {
-                      "stationId": "ZavoyaSouth"
-                    }
-                  ]
-                }
-              ]
-            },
-            {
-              "segmentId": "segment2",
-              "startStationId": "BoroveteSouth",
-              "modifications": [
-                {
-                  "action": "CANCELLED",
-                  "affectedStations": [
-                    {
-                      "stationId": "BoroveteSouth"
-                    }
-                  ]
-                }
-              ]
-            },
-            {
-              "segmentId": "segment3",
-              "startStationId": "AkatsiiteSouth",
-              "modifications": [
-                {
-                  "action": "CANCELLED",
-                  "affectedStations": [
-                    {
-                      "stationId": "AkatsiiteSouth"
-                    }
-                  ]
-                }
-              ]
-            },
-            {
-              "segmentId": "segment4",
-              "startStationId": "PrelezaTerminus",
-              "modifications": [
-                {
-                  "action": "CANCELLED",
-                  "affectedStations": [
-                    {
-                      "stationId": "PrelezaTerminus"
-                    }
-                  ]
-                }
-              ]
-            }
-          ]
-        },
-        "A10_HouseOfCulture": {
-          "segments": [
-            {
-              "segmentId": "segment1",
-              "startStationId": "PrelezaTerminus",
-              "modifications": [
-                {
-                  "action": "CANCELLED",
-                  "affectedStations": [
-                    {
-                      "stationId": "PrelezaTerminus"
-                    }
-                  ]
-                }
-              ]
-            },
-            {
-              "segmentId": "segment2",
-              "startStationId": "AkatsiiteNorth",
-              "modifications": [
-                {
-                  "action": "CANCELLED",
-                  "affectedStations": [
-                    {
-                      "stationId": "AkatsiiteNorth"
-                    }
-                  ]
-                }
-              ]
-            },
-            {
-              "segmentId": "segment3",
-              "startStationId": "BoroveteNorth",
-              "modifications": [
-                {
-                  "action": "CANCELLED",
-                  "affectedStations": [
-                    {
-                      "stationId": "BoroveteNorth"
-                    }
-                  ]
-                }
-              ]
-            },
-            {
-              "segmentId": "segment4",
-              "startStationId": "ZavoyaNorth",
-              "modifications": [
-                {
-                  "action": "CANCELLED",
-                  "affectedStations": [
-                    {
-                      "stationId": "ZavoyaNorth"
-                    }
-                  ]
-                }
-              ]
-            }
-          ]
-        },
         "A15_Strelbishteto": {
           "segments": [
             {
@@ -520,8 +292,18 @@
                       "stationId": "IrrigationSystems"
                     }
                   ]
+                },
+                {
+                  "action": "ADDED",
+                  "affectedStations": [
+                    {
+                      "stationId": "Block28",
+                      "offsetMinutes": 2
+                    }
+                  ]
                 }
-              ]
+              ],
+              "previousStationOffsetMinutes": 2
             }
           ]
         },
@@ -529,6 +311,22 @@
           "segments": [
             {
               "segmentId": "segment1",
+              "startStationId": "VasilLevskiWest",
+              "modifications": [
+                {
+                  "action": "ADDED",
+                  "affectedStations": [
+                    {
+                      "stationId": "Druzhba3Terminus",
+                      "offsetMinutes": 2
+                    }
+                  ]
+                }
+              ],
+              "previousStationOffsetMinutes": 2
+            },
+            {
+              "segmentId": "segment2",
               "startStationId": "54GotseDelchevBlvd",
               "modifications": [
                 {
@@ -542,7 +340,7 @@
               ]
             },
             {
-              "segmentId": "segment2",
+              "segmentId": "segment3",
               "startStationId": "SvirchevServiceWest",
               "modifications": [
                 {
@@ -556,7 +354,7 @@
               ]
             },
             {
-              "segmentId": "segment3",
+              "segmentId": "segment4",
               "startStationId": "Druzhba3Block48",
               "modifications": [
                 {
@@ -748,6 +546,186 @@
                   "affectedStations": [
                     {
                       "stationId": "IrrigationSystems"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        "A33_ObrChiflik_South": {
+          "segments": [
+            {
+              "segmentId": "segment1",
+              "startStationId": "DZSNorth",
+              "modifications": [
+                {
+                  "action": "CANCELLED",
+                  "affectedStations": [
+                    {
+                      "stationId": "DZSNorth"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "segmentId": "segment2",
+              "startStationId": "ZurnosahranenieSouth",
+              "modifications": [
+                {
+                  "action": "CANCELLED",
+                  "affectedStations": [
+                    {
+                      "stationId": "ZurnosahranenieSouth"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "segmentId": "segment3",
+              "startStationId": "ForkForObraztsovChiflikSouth",
+              "modifications": [
+                {
+                  "action": "CANCELLED",
+                  "affectedStations": [
+                    {
+                      "stationId": "ForkForObraztsovChiflikSouth"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "segmentId": "segment4",
+              "startStationId": "ObraztsovChiflikCentre",
+              "modifications": [
+                {
+                  "action": "CANCELLED",
+                  "affectedStations": [
+                    {
+                      "stationId": "ObraztsovChiflikCentre"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        "A33_RazpredelitelnaRailwayStation": {
+          "segments": [
+            {
+              "segmentId": "segment1",
+              "startStationId": "ObraztsovChiflikCentre",
+              "modifications": [
+                {
+                  "action": "CANCELLED",
+                  "affectedStations": [
+                    {
+                      "stationId": "ObraztsovChiflikCentre"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "segmentId": "segment2",
+              "startStationId": "ForkForObraztsovChiflikNorth",
+              "modifications": [
+                {
+                  "action": "CANCELLED",
+                  "affectedStations": [
+                    {
+                      "stationId": "ForkForObraztsovChiflikNorth"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "segmentId": "segment3",
+              "startStationId": "ZurnosahranenieNorth",
+              "modifications": [
+                {
+                  "action": "CANCELLED",
+                  "affectedStations": [
+                    {
+                      "stationId": "ZurnosahranenieNorth"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "segmentId": "segment4",
+              "startStationId": "DZSNorth",
+              "modifications": [
+                {
+                  "action": "CANCELLED",
+                  "affectedStations": [
+                    {
+                      "stationId": "DZSNorth"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        "A33_ObrChiflik_North": {
+          "segments": [
+            {
+              "segmentId": "segment1",
+              "startStationId": "AstardzhiykaSouth",
+              "modifications": [
+                {
+                  "action": "CANCELLED",
+                  "affectedStations": [
+                    {
+                      "stationId": "AstardzhiykaSouth"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "segmentId": "segment2",
+              "startStationId": "NovaPloshtadkaSouth",
+              "modifications": [
+                {
+                  "action": "CANCELLED",
+                  "affectedStations": [
+                    {
+                      "stationId": "NovaPloshtadkaSouth"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "segmentId": "segment3",
+              "startStationId": "ForkForObraztsovChiflikSouth",
+              "modifications": [
+                {
+                  "action": "CANCELLED",
+                  "affectedStations": [
+                    {
+                      "stationId": "ForkForObraztsovChiflikSouth"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "segmentId": "segment4",
+              "startStationId": "ObraztsovChiflikCentre",
+              "modifications": [
+                {
+                  "action": "CANCELLED",
+                  "affectedStations": [
+                    {
+                      "stationId": "ObraztsovChiflikCentre"
                     }
                   ]
                 }
