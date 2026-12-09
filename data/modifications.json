@@ -3,24 +3,24 @@
     {
       "id": "change_mxf4m7vs",
       "type": "CANCELLATION",
-      "title": "Reduced service on lines T27 and T29",
-      "message": "All departures from 8:30 through 9:30 will be cancelled due to electrical works.",
-      "titleBG": "Намалено обслужване по линии T27 и Т29",
-      "messageBG": "Всички курсове от 8:30 до 9:30 няма да се изпълнят поради ремонтни дейности.",
+      "title": "Reduced service",
+      "message": "All departures on lines T27 and T29 from 16:00 through 16:30 will be cancelled due to electrical works.",
+      "titleBG": "Намалено обслужване",
+      "messageBG": "Всички курсове по линии Т27 и Т29 от 16:00 до 16:30 няма да се изпълнят поради ремонтни дейности.",
       "forDev": "",
       "validityPeriod": {
         "start": {
           "year": 2026,
           "month": 12,
-          "day": 9,
-          "hour": 8,
-          "minute": 30
+          "day": 10,
+          "hour": 16,
+          "minute": 0
         },
         "end": {
           "year": 2026,
           "month": 12,
-          "day": 9,
-          "hour": 9,
+          "day": 10,
+          "hour": 16,
           "minute": 30
         }
       },
