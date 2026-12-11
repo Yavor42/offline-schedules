@@ -1,32 +1,90 @@
 {
   "modifications": [
     {
-      "id": "change_mxf4m7vs",
-      "type": "CANCELLATION",
-      "title": "Reduced service",
-      "message": "All departures on lines T27 and T29 from 16:00 through 16:30 will be cancelled due to electrical works.",
-      "titleBG": "Намалено обслужване",
-      "messageBG": "Всички курсове по линии Т27 и Т29 от 16:00 до 16:30 няма да се изпълнят поради ремонтни дейности.",
+      "id": "change_mxj6js3f",
+      "type": "DIVERSION",
+      "title": "Line A19 Diversion",
+      "message": "Line A19 will be diverted during daylight hours due to a visit from the Bulgarian Prime Minister in Ruse",
+      "titleBG": "Пренасочване на линия А19",
+      "messageBG": "Линия А19 ще бъде пренасочена през светлата част на деня поради посещения на министър-председателя на Република България в град Русе.",
       "forDev": "",
       "validityPeriod": {
         "start": {
           "year": 2026,
           "month": 12,
-          "day": 10,
-          "hour": 16,
+          "day": 14,
+          "hour": 8,
           "minute": 0
         },
         "end": {
           "year": 2026,
           "month": 12,
-          "day": 10,
-          "hour": 16,
-          "minute": 30
+          "day": 14,
+          "hour": 18,
+          "minute": 0
         }
       },
       "affectedEntities": {
-        "T27": {},
-        "T29": {}
+        "A19_METRO": {
+          "segments": [
+            {
+              "segmentId": "segment1",
+              "startStationId": "StrandzhataTavern",
+              "modifications": [
+                {
+                  "action": "CANCELLED",
+                  "affectedStations": [
+                    {
+                      "stationId": "StrandzhataTavern"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "segmentId": "segment2",
+              "startStationId": "HristoBotevHighSchool",
+              "modifications": [
+                {
+                  "action": "CANCELLED",
+                  "affectedStations": [
+                    {
+                      "stationId": "HristoBotevHighSchool"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "segmentId": "segment3",
+              "startStationId": "ChaykaWest",
+              "modifications": [
+                {
+                  "action": "CANCELLED",
+                  "affectedStations": [
+                    {
+                      "stationId": "ChaykaWest"
+                    }
+                  ]
+                },
+                {
+                  "action": "ADDED",
+                  "affectedStations": [
+                    {
+                      "stationId": "MathsHighSchoolNorth",
+                      "offsetMinutes": 2
+                    },
+                    {
+                      "stationId": "MarielaSoni",
+                      "offsetMinutes": 2
+                    }
+                  ]
+                }
+              ],
+              "previousStationOffsetMinutes": 2
+            }
+          ]
+        }
       }
     }
   ]
