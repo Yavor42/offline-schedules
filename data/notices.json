@@ -1,35 +1,67 @@
 {
-  "updatedAt": "2026-11-28T15:45:21Z",
+  "updatedAt": "2026-12-23T19:30:41.664Z",
   "notices": [
     {
-      "id": "info1",
-      "type": "INFORMATION",
-      "forDev": "1. GENERAL INFORMATION (Banner message)",
-      "title": "Service difficulties",
-	    "titleBG": "Затруднения в движението",
-      "message": "Delays are likely due to the snowfall.",
- 	    "messageBG": "Възможни са закъснения поради снеговалеж.",
+      "id": "notice_my0ir0n6",
+      "type": "SCHEDULE_OVERRIDE",
+      "title": "Schedules during the holidays",
+      "message": "All lines will be operating on their holiday schedules from the 24th of December through the 28th of December. Plan your trips accordingly.",
+      "titleBG": "Разписания през празиците",
+      "messageBG": "Всички линии ще работят на съответните им празнични разписания от 24-ти декември до 28-ми декември (включително). Планирайте пътуванията си според промените.",
+      "forDev": "",
       "validityPeriod": {
         "start": {
           "year": 2026,
-          "month": 11,
-          "day": 28,
-          "hour": 11,
-          "minute": 0
+          "month": 12,
+          "day": 24,
+          "hour": 0,
+          "minute": 30
         },
         "end": {
           "year": 2026,
-          "month": 11,
-          "day": 30,
-          "hour": 23,
-          "minute": 59
+          "month": 12,
+          "day": 29,
+          "hour": 0,
+          "minute": 30
         }
       },
       "affectedEntities": {
-        "lineID": [
+        "directionID": [
           "*"
         ]
-      }
+      },
+      "overrideScheduleType": "holiday"
+    },
+    {
+      "id": "notice_my0ir0n6_copy",
+      "type": "SCHEDULE_OVERRIDE",
+      "title": "Schedules during the holidays",
+      "message": "All lines will be operating on their holiday schedules on the 1st of January. Plan your trips accordingly.",
+      "titleBG": "Разписания през празиците",
+      "messageBG": "Всички линии ще работят на съответните им празнични разписания на 1-ви януари. Планирайте пътуванията си според промените.",
+      "forDev": "",
+      "validityPeriod": {
+        "start": {
+          "year": 2027,
+          "month": 1,
+          "day": 1,
+          "hour": 0,
+          "minute": 30
+        },
+        "end": {
+          "year": 2027,
+          "month": 1,
+          "day": 2,
+          "hour": 0,
+          "minute": 30
+        }
+      },
+      "affectedEntities": {
+        "directionID": [
+          "*"
+        ]
+      },
+      "overrideScheduleType": "holiday"
     }
   ]
 }
