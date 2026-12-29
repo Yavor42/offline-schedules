@@ -218,7 +218,7 @@ const stMatch=(id,q)=>{const t=sn(q);if(!t)return true;const s=stations[id]||{},
   return qpred(q)(h)||(tc&&(c===tc||c.startsWith(tc)))||sn(id).includes(t)||!!lineSet(q)?.has(id)};
 const nmw=(n,s,x='')=>`<span class="nmw"><span class="nn">${n}${x}</span>${s?`<span class="ss">${s}</span>`:''}</span>`;
 const snm=(id,x='')=>nmw(esc(sname(id)),ssm(id)?esc(ssm(id)):'',x);
-const bt=l=>l.special?'S':(l.displayName||l.id),ltitle=l=>l.special?l.displayName:$t('Line {0}',l.displayName);   // special lines show as an 'S' chip
+const bt=l=>l.displayName||l.id,ltitle=l=>l.special?l.displayName:$t('Line {0}',l.displayName);   // special lines use their configured display name in the badge
 const badge=l=>`<span class="badge" style="background:${esc(l.color||'#4d83ff')}">${esc(bt(l))}</span>`;
 const eta=d=>d<=0?$t('now'):d<60?$t('{0} min',d):$t('{0}h {1}m',Math.floor(d/60),pad(d%60));
 // turnaround check: minutes between a vehicle of line l finishing a trip and the very next departure it can take; null unless 0-5
@@ -638,9 +638,9 @@ const routePreviewTime=d=>{const nowT=Date.now(),w=dayWindow(),rel=mods.filter(m
 const routeVariantsToday=d=>{const w=dayWindow(),rel=mods.filter(m=>m.ty==='DIVERSION'&&m.div[d.id]&&m.st<w.end&&m.en>w.start),times=[w.start,...rel.flatMap(m=>[m.st,m.en]).filter(t=>t>=w.start&&t<w.end)],seen=new Set(),out=[];
   times.forEach(t=>{const r=routeAt(d,t),k=r.stops.map(x=>x.stationId+':'+(x.x?'x':'')+':'+(x.add?'a':'')).join('|')+'#'+r.cum.join(',');if(!seen.has(k)){seen.add(k);out.push(r)}});return out.length?out:[routeAt(d,Date.now())]};
 function applyRoute(d,t){const r=routeAt(d,t);d.stops=r.stops;d.cum=r.cum;d.start=r.start;d.term=r.term;d.tot=r.tot}
-// Special lines are listed for the whole calendar day of their validity. Direction views preview the next same-day diversion; individual departures resolve their own route using their scheduled timestamp.
+// Special lines become discoverable 3 days before validity; their departures remain limited to the actual validity period.
 function syncMods(force){
-  const w=dayWindow(),special=mods.filter(m=>m.ty==='SPECIAL'&&m.st<w.end&&m.en>w.start),selection=baseLines.flatMap(l=>l.directions.map(d=>{const t=routePreviewTime(d);return d.id+':'+mods.filter(m=>m.ty==='DIVERSION'&&m.div[d.id]&&t>=m.st&&t<m.en).map(m=>m.id).join(',')})).join('|');
+  const w=dayWindow(),nowT=Date.now(),special=mods.filter(m=>m.ty==='SPECIAL'&&nowT>=m.st-DAY3&&nowT<m.en),selection=baseLines.flatMap(l=>l.directions.map(d=>{const t=routePreviewTime(d);return d.id+':'+mods.filter(m=>m.ty==='DIVERSION'&&m.div[d.id]&&t>=m.st&&t<m.en).map(m=>m.id).join(',')})).join('|');
   const act=w.start+'|'+special.map(m=>m.id).join(',')+'|'+selection;
   if(!force&&act+'|'+modVer===mkey)return false;mkey=act+'|'+modVer;
   lines=[...baseLines,...special.map(m=>m.line)];dirLine.clear();by={};SC.clear();
