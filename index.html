@@ -223,26 +223,31 @@ const badge=l=>`<span class="badge" style="background:${esc(l.color||'#4d83ff')}
 const eta=d=>d<=0?$t('now'):d<60?$t('{0} min',d):$t('{0}h {1}m',Math.floor(d/60),pad(d%60));
 // turnaround check: minutes between a vehicle of line l finishing a trip and the very next departure it can take; null unless 0-5
 // lines with <=3 directions: the vehicle continues on another direction of the line; more directions: match by terminus (or its opposite platform)
-const turnGap=(l,d,t,o)=>{const D=l.directions,m=ov(t),sid=d.stops[d.start??0].stationId,op=oppOf(sid),S=new Set([sid,...(op.ok?[op.id]:[])]),dirs=D.length<=3;let best=null;
-  const deps=ok=>D.filter(ok).flatMap(y=>sched(y,o).lts.map(ov));
-  D.forEach(x=>{const from=dirs?x!==d||D.length===1:S.has(x.stops[x.term].stationId);if(!from)return;
-    const pool=deps(dirs?y=>D.length===1||y!==x:y=>S.has(y.stops[y.start??0].stationId));
-    sched(x,o).lts.forEach(a=>{const ar=ov(a)+x.tot,g=m-ar;if(g<0||g>5||pool.some(z=>z>=ar&&z<m))return;if(best===null||g<best)best=g})});
+const turnGap=(l,d,t,o)=>{const D=l.directions,rd=routeAt(d,dtOf(o,t)),m=ov(t),sid=rd.stops[rd.start??0].stationId,op=oppOf(sid),S=new Set([sid,...(op.ok?[op.id]:[])]),dirs=D.length<=3;let best=null;
+  const deps=D.flatMap(y=>sched(y,o).lts.map(a=>({y,a,r:routeAt(y,dtOf(o,a))})));
+  D.forEach(x=>deps.filter(z=>z.y.id===x.id).forEach(z=>{const from=dirs?x.id!==d.id||D.length===1:S.has(z.r.stops[z.r.term].stationId);if(!from)return;
+    const ar=ov(z.a)+z.r.tot,g=m-ar;if(g<0||g>5)return;
+    const pool=deps.filter(y=>dirs?D.length===1||y.y.id!==x.id:S.has(y.r.stops[y.r.start??0].stationId)).map(y=>ov(y.a));
+    if(pool.some(v=>v>=ar&&v<m))return;if(best===null||g<best)best=g}));
   return best};
 const dirLine=new Map();   // direction -> its line (for schedule overrides)
-const ovFor=(d,o=0)=>{if(mode!=='auto')return null;const l=dirLine.get(d);if(!l)return null;const t=Date.now()+o*864e5;   // an active SCHEDULE_OVERRIDE notice (no 3-day lead) swaps the timetable; a manual Workday/Holiday choice wins
+const ovFor=(d,o=0)=>{if(mode!=='auto')return null;const l=dirLine.get(d)||lines.find(x=>x.directions.some(y=>y.id===d.id));if(!l)return null;const t=Date.now()+o*864e5;   // an active SCHEDULE_OVERRIDE notice (no 3-day lead) swaps the timetable; a manual Workday/Holiday choice wins
   const n=notices.find(n=>n.ty==='SCHEDULE_OVERRIDE'&&t>=n.st&&t<n.en&&nDir(n,l,d));return n?n.ov:null};
 // schedule entries for a direction on day offset o: [{t, x?:modification that cancels it, a?:modification that adds it}] sorted by operational time; .ts times, .lv live (not cancelled), .lts live times
 const SC=new Map();
 const dtOf=(o,t)=>{const x=new Date();x.setHours(0,0,0,0);x.setDate(x.getDate()+o);return x.getTime()+ov(t)*60000};   // absolute time of a departure (after-midnight times belong to the same operational day)
 function sched(d,o=0){o=o||0;const k=d.id+'|'+o;let r=SC.get(k);if(r)return r;
-  const l=dirLine.get(d),ty=ovFor(d,o)||dayType(o),base=d.schedules[ty]||[],set=new Set(base),inW=(m,t)=>{const x=dtOf(o,t);return x>=m.st&&x<m.en};
-  r=base.map(t=>({t}));
+  const l=dirLine.get(d)||lines.find(x=>x.directions.some(y=>y.id===d.id)),ty=dayType(o),base=d.schedules[ty]||[],inW=(m,t)=>{const x=dtOf(o,t);return x>=m.st&&x<m.en};
+  // Schedule overrides are selected by each departure's actual timestamp, not by the current clock. This lets today's later departures be previewed before the override begins.
+  const ovs=mode==='auto'&&l?notices.filter(n=>n.ty==='SCHEDULE_OVERRIDE'&&n.st<dayWindow(o).end&&n.en>dayWindow(o).start&&nDir(n,l,d)):[];
+  const typeAt=t=>{const x=dtOf(o,t),n=ovs.find(n=>x>=n.st&&x<n.en);return n?n.ov:ty};
+  const candidate=new Set(base);ovs.forEach(n=>(d.schedules[n.ov]||[]).forEach(t=>candidate.add(t)));
+  r=[...candidate].filter(t=>(d.schedules[typeAt(t)]||[]).includes(t)).map(t=>({t,dy:typeAt(t)}));const set=new Set(r.map(e=>e.t));
   if(l&&l.special)r=r.filter(e=>inW(l.mod,e.t));
   else mods.forEach(m=>{
-    if(m.ty==='REDUCED_SERVICE'){const a=m.red[d.id]?.[ty];if(a)r.forEach(e=>{if(!e.x&&a.includes(e.t)&&inW(m,e.t))e.x=m})}
+    if(m.ty==='REDUCED_SERVICE'){r.forEach(e=>{const a=m.red[d.id]?.[e.dy||ty];if(!e.x&&a?.includes(e.t)&&inW(m,e.t))e.x=m})}
     else if(m.ty==='CANCELLATION'){if(m.dirs.has(d.id))r.forEach(e=>{if(!e.x&&inW(m,e.t))e.x=m})}
-    else if(m.ty==='ADDITIONAL_SERVICE'){const a=m.add[d.id]?.[ty];if(a)a.forEach(t=>{if(!set.has(t)&&inW(m,t)){set.add(t);r.push({t,a:m})}})}});
+    else if(m.ty==='ADDITIONAL_SERVICE'){Object.entries(m.add[d.id]||{}).forEach(([dy,a])=>{if(dy!==ty&&dy!=='workday'&&dy!=='holiday')return;(a||[]).forEach(t=>{if(typeAt(t)===dy&&!set.has(t)&&inW(m,t)){set.add(t);r.push({t,a:m,dy})}})})}});
   r.sort((a,b)=>ov(a.t)-ov(b.t));r.ts=r.map(e=>e.t);r.lv=r.filter(e=>!e.x);r.lts=r.lv.map(e=>e.t);SC.set(k,r);return r}
 const times=(d,o=0)=>sched(d,o).ts;
 let dayStart=360;   // earliest departure in the data; filter times before this mean 'after midnight' (next day)
@@ -323,7 +328,7 @@ function statsHtml(){
   const m0=Math.floor(Date.now()/6e4)*6e4,mid=new Date();mid.setHours(24,0,0,0);const end=mid.getTime(),o0=now()<dayStart?-1:0,W=[5,10,30,60],up=W.map(()=>0);
   let tot=0,bus=0,tb=0,oth=0,dl=0,eod=0,wd=0,hd=0;const nm=now()+(o0<0?1440:0);
   lines.forEach(l=>l.directions.forEach(d=>{
-    sched(d,o0).lv.forEach(e=>{const m=ov(e.t);if(nm<m||nm>=m+d.tot)return;tot++;if(l.type==='bus')bus++;else if(l.type==='trolleybus')tb++;else oth++;if(turnGap(l,d,e.t,o0)!=null)dl++});
+    sched(d,o0).lv.forEach(e=>{const m=ov(e.t),rt=routeAt(d,dtOf(o0,e.t));if(nm<m||nm>=m+rt.tot)return;tot++;if(l.type==='bus')bus++;else if(l.type==='trolleybus')tb++;else oth++;if(turnGap(l,d,e.t,o0)!=null)dl++});
     [-1,0].forEach(o=>sched(d,o).lv.forEach(e=>{const x=dtOf(o,e.t),a=x-m0;if(a<0)return;W.forEach((w,i)=>{if(a<=w*6e4)up[i]++});if(x<end)eod++}))}));
   baseLines.forEach(l=>l.directions.forEach(d=>{wd+=(d.schedules.workday||[]).length;hd+=(d.schedules.holiday||[]).length}));
   const ks=Object.keys(stations),sw=ks.filter(k=>(by[k]||[]).length).length;
@@ -347,9 +352,10 @@ function navLinks(){const adj=new Map(),add=(p,q,x)=>{if(p===q)return;let m=adj.
   TP.ov.forEach((x,k)=>{const[a,b]=k.split('|');add(a,b,{...x,w:'ov'})});
   TP.zones.forEach(z=>z.st.forEach(a=>z.st.forEach(b=>add(a,b,{t:z.t,c:z.c,u:false,w:'zone'}))));
   Object.keys(stations).forEach(p=>{const o=oppOf(p);if(o.ok&&!TP.blocks.has(p)&&!TP.blocks.has(o.id))add(p,o.id,{t:5,c:3,u:false,w:'opp'})});return adj}
-function navData(){const R=[];lines.forEach(l=>l.directions.forEach(d=>{const ix=[];d.stops.forEach((x,k)=>{if(k<=d.term&&!x.x)ix.push(k)});if(ix.length<2)return;
-  const tr=[];[[0,0],[-1,-1440]].forEach(([o,sh])=>sched(d,o).lv.forEach(e=>tr.push({dep:ov(e.t)+sh,e})));tr.sort((a,b)=>a.dep-b.dep);
-  R.push({l,d,stp:ix.map(k=>d.stops[k].stationId),off:ix.map(k=>d.cum[k]),tr})}));return R}
+function navData(){const R=[];lines.forEach(l=>l.directions.forEach(d=>{const groups=new Map();
+  [[0,0],[-1,-1440]].forEach(([o,sh])=>sched(d,o).lv.forEach(e=>{const rt=routeAt(d,dtOf(o,e.t)),ix=[];rt.stops.forEach((x,k)=>{if(k<=rt.term&&!x.x)ix.push(k)});if(ix.length<2)return;
+    const stp=ix.map(k=>rt.stops[k].stationId),off=ix.map(k=>rt.cum[k]),key=stp.join('\u001f')+'|'+off.join(','),g=groups.get(key)||{l,d:rt,stp,off,tr:[]};g.tr.push({dep:ov(e.t)+sh,e});groups.set(key,g)}));
+  [...groups.values()].forEach(g=>{g.tr.sort((a,b)=>a.dep-b.dep);R.push(g)})}));return R}
 function raptor(R,adj,orig,dest,T){
   const best=new Map(),ready=new Map(),out=[];let destBest=1e9;
   const setR=(q,r,src,link)=>{const c=ready.get(q);if(!c||r<c.r)ready.set(q,{r,src,link})};
@@ -474,7 +480,7 @@ function parseLinks(t){try{const j=JSON.parse(t.replace(/\}\s*\{/g,'},{').replac
 function buildTracking(){
   const o0=now()<dayStart?-1:0,base=new Date();base.setHours(0,0,0,0);base.setDate(base.getDate()+o0);
   const deps=[],at=new Map(),idx=new Map(),pool=new Map(),en=[],V=[],early=m=>m<420||m>=1290;
-  lines.forEach((l,li)=>l.directions.forEach((d,di)=>{const s=d.stops[d.start??0].stationId,e=d.stops[d.term].stationId;sched(d,o0).lts.forEach(t=>{const m=ov(t),x={l,li,d,di,t,m,a:m+d.tot,s,e};deps.push(x);(idx.get(s)||idx.set(s,[]).get(s)).push(x)})}));
+  lines.forEach((l,li)=>l.directions.forEach((d,di)=>{sched(d,o0).lts.forEach(t=>{const rt=routeAt(d,dtOf(o0,t)),s=rt.stops[rt.start??0].stationId,e=rt.stops[rt.term].stationId,m=ov(t),x={l,li,d:rt,di,t,m,a:m+rt.tot,s,e};deps.push(x);(idx.get(s)||idx.set(s,[]).get(s)).push(x)})}));
   deps.sort((x,y)=>x.m-y.m||x.li-y.li||x.di-y.di);
   const hw=new Map();   // per line: a wait counts as a break from max(25 min, 3/4 of its usual headway)
   lines.forEach(l=>{const g=[];l.directions.forEach(d=>{const a=sched(d,o0).lts.map(ov);for(let i=1;i<a.length;i++)if(a[i]>a[i-1])g.push(a[i]-a[i-1])});g.sort((x,y)=>x-y);hw.set(l,Math.max(BRK,.75*(g[g.length>>1]||0)))});
@@ -625,17 +631,24 @@ function buildRoute(d,act,E){
   it.forEach((x,k)=>{if(k===0)cum[0]=0;else{const dp=cum[k-1]+it[k-1].raw;cum[k]=p<0?0:x.x?dp:cum[p]+(it[p].jump??(dp-cum[p]))}if(!x.x)p=k});
   const start=Math.max(0,it.findIndex(x=>!x.x));let term=it.length-1;while(term>start&&it[term].x)term--;
   return{stops:it.map(x=>({stationId:x.stationId,offsetMinutes:x.raw,x:x.x,add:x.add})),cum,start,term,tot:cum[term]}}
-function applyRoute(d,t){
-  const act=mods.filter(m=>m.ty==='DIVERSION'&&t>=m.st&&t<m.en&&m.div[d.id]);
-  if(!act.length){d.stops=d.s0;d.cum=d.c0;d.start=0;d.term=d.s0.length-1;d.tot=d.c0[d.term];return}
-  const r=buildRoute(d,act);d.stops=r.stops;d.cum=r.cum;d.start=r.start;d.term=r.term;d.tot=r.tot}
-// rebuild lines (base + active special lines), diverted routes and the station index; true when something changed
+const dayWindow=(o=0)=>{const x=new Date();x.setHours(0,0,0,0);x.setDate(x.getDate()+o);return{start:x.getTime(),end:x.getTime()+864e5}};
+const routeAt=(d,t)=>{const act=mods.filter(m=>m.ty==='DIVERSION'&&t>=m.st&&t<m.en&&m.div[d.id]),r=act.length?buildRoute(d,act):{stops:d.s0,cum:d.c0,start:0,term:d.s0.length-1,tot:d.c0[d.s0.length-1]||0};return{id:d.id,displayName:d.displayName,displayNameBG:d.displayNameBG,smallText:d.smallText,smallTextBG:d.smallTextBG,aliases:d.aliases,schedules:d.schedules,s0:d.s0,c0:d.c0,...r}};
+const routePreviewTime=d=>{const nowT=Date.now(),w=dayWindow(),rel=mods.filter(m=>m.ty==='DIVERSION'&&m.div[d.id]&&m.st<w.end&&m.en>w.start),active=rel.filter(m=>nowT>=m.st&&nowT<m.en);
+  if(active.length)return nowT;const next=rel.filter(m=>m.st>nowT&&m.st<w.end).sort((a,b)=>a.st-b.st)[0];return next?next.st:nowT};
+const routeVariantsToday=d=>{const w=dayWindow(),rel=mods.filter(m=>m.ty==='DIVERSION'&&m.div[d.id]&&m.st<w.end&&m.en>w.start),times=[w.start,...rel.flatMap(m=>[m.st,m.en]).filter(t=>t>=w.start&&t<w.end)],seen=new Set(),out=[];
+  times.forEach(t=>{const r=routeAt(d,t),k=r.stops.map(x=>x.stationId+':'+(x.x?'x':'')+':'+(x.add?'a':'')).join('|')+'#'+r.cum.join(',');if(!seen.has(k)){seen.add(k);out.push(r)}});return out.length?out:[routeAt(d,Date.now())]};
+function applyRoute(d,t){const r=routeAt(d,t);d.stops=r.stops;d.cum=r.cum;d.start=r.start;d.term=r.term;d.tot=r.tot}
+// Special lines are listed for the whole calendar day of their validity. Direction views preview the next same-day diversion; individual departures resolve their own route using their scheduled timestamp.
 function syncMods(force){
-  const t=Date.now(),act=mods.filter(m=>(m.ty==='DIVERSION'||m.ty==='SPECIAL')&&t>=m.st&&t<m.en).map(m=>m.id).join(',');
+  const w=dayWindow(),special=mods.filter(m=>m.ty==='SPECIAL'&&m.st<w.end&&m.en>w.start),selection=baseLines.flatMap(l=>l.directions.map(d=>{const t=routePreviewTime(d);return d.id+':'+mods.filter(m=>m.ty==='DIVERSION'&&m.div[d.id]&&t>=m.st&&t<m.en).map(m=>m.id).join(',')})).join('|');
+  const act=w.start+'|'+special.map(m=>m.id).join(',')+'|'+selection;
   if(!force&&act+'|'+modVer===mkey)return false;mkey=act+'|'+modVer;
-  lines=[...baseLines,...mods.filter(m=>m.ty==='SPECIAL'&&t>=m.st&&t<m.en).map(m=>m.line)];
-  dirLine.clear();by={};SC.clear();
-  lines.forEach(l=>l.directions.forEach(d=>{dirLine.set(d,l);applyRoute(d,t);d.stops.forEach((s,i)=>(by[s.stationId]??=[]).push({l,d,i,off:d.cum[i]}))}));
+  lines=[...baseLines,...special.map(m=>m.line)];dirLine.clear();by={};SC.clear();
+  lines.forEach(l=>l.directions.forEach(d=>{dirLine.set(d,l);
+    const variants=l.special?[{stops:d.s0,cum:d.c0,start:0,term:d.s0.length-1,tot:d.c0[d.s0.length-1]||0}]:routeVariantsToday(d);
+    d.routesToday=variants;applyRoute(d,routePreviewTime(d));
+    const added=new Set();variants.forEach(r=>r.stops.forEach((s,i)=>{if(added.has(s.stationId))return;added.add(s.stationId);(by[s.stationId]??=[]).push({l,d,i,off:r.cum[i]})}));
+  }));
   return true}
 function prepMods(raw){
   mods=[];modErrs=[];modMissing.clear();
@@ -720,29 +733,29 @@ dirs(s){
   const l=lines.find(x=>x.id===s.l);
   return{t:ltitle(l),h:`<h2>${$h('Choose direction')}</h2>`+`<div class="dn">${mHtml(m=>mLine(m,l))}${nHtml(n=>nLine(n,l))}</div>`+l.directions.map(d=>{const ls=d.stops[d.term].stationId,nm=dnm(d)||sname(ls),sx=d.displayName?dsm(d):ssm(ls);return`<button class="row" data-go='${JSON.stringify({v:'trip',l:l.id,d:d.id})}'>${badge(l)}<div class="grow"><div class="t">${nmw(esc(nm),sx?esc(sx):'')}</div><div class="s">${$h('from {0}',sname(d.stops[d.start??0].stationId))}</div></div>›</button>`}).join('')}},
 trip(s){
-  const l=lines.find(x=>x.id===s.l),d=l.directions.find(x=>x.id===s.d),tot=d.tot;
-  // target = most recently departed trip still running (not yet at terminus), else next upcoming, else last of the day; cancelled departures are skipped
-  const target=(sc,n)=>{let k=-1;sc.forEach((e,j)=>{if(e.x)return;const m=ov(e.t);if(m<=n&&n<m+tot)k=j});if(k>=0)return{k,act:1};k=sc.findIndex(e=>!e.x&&ov(e.t)>=n);if(k<0){k=sc.length-1;while(k>0&&sc[k].x)k--}return{k:Math.max(k,0),act:0}};
+  const l=lines.find(x=>x.id===s.l),d=l.directions.find(x=>x.id===s.d);
+  // Choose the trip using the route that applies at that departure's own scheduled timestamp.
+  const target=(sc,n,o)=>{let k=-1;sc.forEach((e,j)=>{if(e.x)return;const m=ov(e.t),rt=routeAt(d,dtOf(o,e.t));if(m<=n&&n<m+rt.tot)k=j});if(k>=0)return{k,act:1};k=sc.findIndex(e=>!e.x&&ov(e.t)>=n);if(k<0){k=sc.length-1;while(k>0&&sc[k].x)k--}return{k:Math.max(k,0),act:0}};
   let yd=s.y?1:0,i=s.i;
-  if(i==null&&!yd){const r=target(sched(d,-1),now()+1440);if(r.act){yd=1;i=r.k}}   // trip from yesterday still running past midnight
+  if(i==null&&!yd){const r=target(sched(d,-1),now()+1440,-1);if(r.act){yd=1;i=r.k}}   // trip from yesterday still running past midnight
   const sc=sched(d,-yd),n=now()+yd*1440;
   if(!sc.length)return{t:ltitle(l),h:`<div class="empty">${$h('No {0} departures for this direction',$t(dayType()))}</div>`};
-  const one=sc.length===1,tg=target(sc,n);
+  const one=sc.length===1,tg=target(sc,n,-yd);
   if(i==null)i=tg.k;
   i=Math.max(0,Math.min(i,sc.length-1));
   if(s.i==null)history.replaceState({...s,i,...(yd?{y:1}:{})},'');
-  const q=sc[i],dep=ov(q.t),diff=dep-n,lv=sc.lv,lts=sc.lts,last=(lv.length?ov(lv.at(-1).t):dep)+tot;
+  const q=sc[i],dep=ov(q.t),diff=dep-n,lv=sc.lv,lts=sc.lts,rd=routeAt(d,dtOf(-yd,q.t)),last=lv.length?Math.max(...lv.map(e=>ov(e.t)+routeAt(d,dtOf(-yd,e.t)).tot)):dep+rd.tot;
   const menu=pickOpen&&!one?`<div class="menu pk"><h3>${$h('Select departure')}</h3><div class="tg">${sc.map((e,k)=>`<button class="tb ${k===i?'cur':''} ${ov(e.t)<n?'past':''} ${e.x?'x':e.a?'a':''}" data-i="${k}">${e.t}</button>`).join('')}</div></div>`:'';
   const stat=q.x?`<span style="color:#ff5a5f">${$h('Cancelled')}</span>`:diff>0?$h('Departs in {0}',eta(diff)):n>last?$h('Finished'):diff===0?$h('Departing now'):$h('Departed {0} ago',eta(-diff));
-  const flag=!q.x&&lv.length&&q===lv.at(-1)&&diff<0?' · '+$h('last of the day'):'',ds0=q.x?'':dstat(lts,q.t),ns=d.stops.filter(x=>!x.x).length;
+  const flag=!q.x&&lv.length&&q===lv.at(-1)&&diff<0?' · '+$h('last of the day'):'',ds0=q.x?'':dstat(lts,q.t),ns=rd.stops.filter(x=>!x.x).length;
   const nbs=q.x?nBox(q.x):mHtml(m=>mDir(m,d),q.a)+nHtml(n=>nDir(n,l,d));   // a cancelled departure only shows the modification that cancels it; an added one shows its own first
-  return{t:ltitle(l),h:`<div class="hd">${badge(l)}<div class="sub" style="margin:6px 0 0;font-size:18px;font-weight:600;color:#e8eaed">➜ <span class="${q.x?'xx':''}">${esc(dnm(d)||sname(d.stops[d.term].stationId))}</span></div>${dsm(d)?`<div class="ssd">${esc(dsm(d))}</div>`:''}
+  return{t:ltitle(l),h:`<div class="hd">${badge(l)}<div class="sub" style="margin:6px 0 0;font-size:18px;font-weight:600;color:#e8eaed">➜ <span class="${q.x?'xx':''}">${esc(dnm(rd)||sname(rd.stops[rd.term].stationId))}</span></div>${dsm(d)?`<div class="ssd">${esc(dsm(d))}</div>`:''}
   <div class="big2${ds0?' w-'+ds0:''}${q.x?' xx':''}">${q.t}</div><div style="color:#fff;font-weight:600">${stat}${flag}</div>
   <div class="nav"><button data-i="${tg.k}" ${one?'disabled':''} style="color:var(--acc)">${tg.act?$h('Jump to current departure'):$h('Jump to upcoming departure')}</button></div>
   <div class="nav" style="margin-top:10px"><button data-i="${i-1}" data-lp="0" ${one||i<1?'disabled':''}>‹ ${$h('Previous')}</button><button data-i="${i+1}" data-lp="${sc.length-1}" ${one||i>=sc.length-1?'disabled':''}>${$h('Next')} ›</button></div>
   <div style="position:relative"><div class="nav sm"><button data-pk ${one?'disabled':''}>${$h('Choose a departure…')} ▾</button></div>${menu}</div></div>
-  ${nbs}<div class="uph"><h2>${$h('Stops')}</h2>${(g=>g!=null?`<div class="dly${g>2?' y':''}" style="margin:0 4px 8px 0">⚠ ${$h('This departure may be delayed')}</div>`:'')(q.x?null:turnGap(l,d,q.t,yd?-1:0))}</div><div style="--c:${esc(l.color)}">${d.stops.map((st,k)=>{const m=dep+d.cum[k],sx=q.x||st.x,ds=sx?'':dstat(lts.map(x=>fmt(toMin(x)+d.cum[k])),fmt(m));
-  return`<button class="st${m<n?' past':''}${k===(d.start??0)?' s0':''}${k===d.term?' sN':''}${k>d.term?' aft':''}${sx?' sx':''}" data-go='${JSON.stringify({v:'station',id:st.stationId})}'><span class="tm${ds?' w-'+ds:''}">${fmt(m)}</span><span class="dot"></span><span class="nm">${st.add?'<b class="pl">+</b>':''}${snm(st.stationId)}</span></button>`}).join('')}</div><div class="sub" style="text-align:center;margin:14px 0 4px;font-size:13px">${(one?$h('Only one departure today'):$h('Departure {0} of {1}',i+1,sc.length))+' · '+(ns===1?$h('{0} stop',ns):$h('{0} stops',ns))}</div>${trkBtns(d,q,yd)}`,after(){const m=$('.pk'),c=m&&m.querySelector('.cur');if(c)m.scrollTop=c.offsetTop-m.clientHeight/2+c.offsetHeight/2}}},
+  ${nbs}<div class="uph"><h2>${$h('Stops')}</h2>${(g=>g!=null?`<div class="dly${g>2?' y':''}" style="margin:0 4px 8px 0">⚠ ${$h('This departure may be delayed')}</div>`:'')(q.x?null:turnGap(l,rd,q.t,yd?-1:0))}</div><div style="--c:${esc(l.color)}">${rd.stops.map((st,k)=>{const m=dep+rd.cum[k],sx=q.x||st.x,ds=sx?'':dstat(lts.map(x=>{const rx=routeAt(d,dtOf(-yd,x)),j=rx.stops.findIndex((z,j)=>j<=rx.term&&!z.x&&z.stationId===st.stationId);return j<0?null:fmt(toMin(x)+rx.cum[j])}).filter(Boolean),fmt(m));
+  return`<button class="st${m<n?' past':''}${k===(rd.start??0)?' s0':''}${k===rd.term?' sN':''}${k>rd.term?' aft':''}${sx?' sx':''}" data-go='${JSON.stringify({v:'station',id:st.stationId})}'><span class="tm${ds?' w-'+ds:''}">${fmt(m)}</span><span class="dot"></span><span class="nm">${st.add?'<b class="pl">+</b>':''}${snm(st.stationId)}</span></button>`}).join('')}</div><div class="sub" style="text-align:center;margin:14px 0 4px;font-size:13px">${(one?$h('Only one departure today'):$h('Departure {0} of {1}',i+1,sc.length))+' · '+(ns===1?$h('{0} stop',ns):$h('{0} stops',ns))}</div>${trkBtns(d,q,yd)}`,after(){const m=$('.pk'),c=m&&m.querySelector('.cur');if(c)m.scrollTop=c.offsetTop-m.clientHeight/2+c.offsetHeight/2}}},
 map(s){const k=s.k==='street'?'street':'transit';return{t:k==='street'?$t('Street map'):$t('Transit map'),h:`<div id="map"></div><div id="mapm" class="sortm" hidden><button data-k="transit">${$h('Transit map')}<span class="tk">${k==='transit'?'✓':''}</span></button><button data-k="street">${$h('Street map')}<span class="tk">${k==='street'?'✓':''}</span></button></div><div id="mapo" class="menu mapo" hidden><h3>${$h('Stations')}</h3><label class="chk"><input type="checkbox" id="mnl" ${showNoLines?'checked':''}>${$h('Show stations with no lines')}</label><label class="chk"><input type="checkbox" id="mfo" ${mapFavOnly?'checked':''}>${$h('Show only favorite stations')}</label></div>`,after:k==='street'?initStreet:initMap}},
 search(){
   return{t:$t('Stations'),h:`<div class="sw"><input id="q" type="search" placeholder="${$h('Station name or ID')}" autocomplete="off" autocapitalize="off" spellcheck="false" value="${esc(q)}"><button type="button" id="qx" aria-label="${$h('Clear')}" ${q?'':'hidden'}>✕</button></div><div id="sortm" class="sortm" hidden><button data-s="name">${$h('Name')}<span class="tk"></span></button><button data-s="id">${$h('ID')}<span class="tk"></span></button></div><div id="res"></div><div id="spg"></div><button class="clrfav" id="clrfav">${$h('Clear favorites')}</button>`,after(){
@@ -788,13 +801,13 @@ function initFilters(id){
   const ents=by[id],fx=$('#fx'),deps=$('#fdeps');
   const tv=l=>l.type==='trolleybus'?0:1,ls=[...new Map(ents.map(e=>[e.l.id,e.l])).values()].sort((a,b)=>tv(a)-tv(b)||a.displayName.localeCompare(b.displayName,undefined,{numeric:true}));
   const hasBoth=ls.some(l=>l.type==='trolleybus')&&ls.some(l=>l.type==='bus');
-  const last=e=>e.d.term;
-  // candidate stations for "Stops at" (after this one) / "Arrives from" (before this one); each list only offers stations that still fit the other filter
-  const lst=kind=>{const m=new Map();ents.forEach(e=>{
-    if(kind==='via'){if(F.from&&!e.d.stops.some((x,k)=>k<e.i&&!x.x&&x.stationId===F.from))return;e.d.stops.slice(e.i+1).forEach(x=>x.stationId!==id&&!x.x&&m.set(x.stationId,sname(x.stationId)))}
-    else{if(F.via&&!e.d.stops.some((x,k)=>k>e.i&&!x.x&&x.stationId===F.via))return;e.d.stops.slice(0,e.i).forEach(x=>x.stationId!==id&&!x.x&&m.set(x.stationId,sname(x.stationId)))}});
+  const variants=e=>e.d.routesToday||[e.d],position=r=>r.stops.findIndex((x,k)=>k<=r.term&&!x.x&&x.stationId===id);
+  const lst=kind=>{const m=new Map();ents.forEach(e=>variants(e).forEach(r=>{const i=position(r);if(i<0)return;
+    if(kind==='via'){if(F.from&&!r.stops.some((x,k)=>k<i&&!x.x&&x.stationId===F.from))return;r.stops.slice(i+1,r.term+1).forEach(x=>x.stationId!==id&&!x.x&&m.set(x.stationId,sname(x.stationId)))}
+    else{if(F.via&&!r.stops.some((x,k)=>k>i&&k<=r.term&&!x.x&&x.stationId===F.via))return;r.stops.slice(0,i).forEach(x=>x.stationId!==id&&!x.x&&m.set(x.stationId,sname(x.stationId)))}}));
     return[...m].sort((a,b)=>a[1].localeCompare(b[1],loc()))};
-  const multi=ls.length>1,viaOk=multi&&ents.some(e=>e.i<last(e)),fromOk=multi&&ents.some(e=>e.i>0),termAll=ents.every(e=>e.i===last(e)),termNone=ents.every(e=>e.i!==last(e));
+  const termStates=ents.flatMap(e=>variants(e).map(r=>{const i=position(r);return i<0?null:i===r.term})).filter(x=>x!=null);
+  const multi=ls.length>1,viaOk=multi&&ents.some(e=>variants(e).some(r=>{const i=position(r);return i>=0&&i<r.term})),fromOk=multi&&ents.some(e=>variants(e).some(r=>position(r)>0)),termAll=termStates.length>0&&termStates.every(Boolean),termNone=termStates.length>0&&termStates.every(x=>!x);
   fx.innerHTML=`<div class="chips">${ls.map(l=>`<button class="chip" data-l="${esc(l.id)}" style="--c:${esc(l.color||'#4d83ff')}">${esc(bt(l))}</button>`).join('')}</div>
    <div class="advwrap"><button class="advbtn" id="ab"></button><button class="advbtn" id="pv"></button><div id="mn"></div></div>`;
   const menu=()=>{const n=now(),d=hasBoth?'':'dis';
@@ -817,10 +830,10 @@ function initFilters(id){
   refreshDeps=()=>{const n=now(),out=[];SC.clear();
     const A=F.after!=null?uw(F.after):null,B=F.before!=null?uw(F.before):null,tf=A!=null||B!=null,bad=A!=null&&B!=null&&A>B&&!(n<dayStart&&B<dayStart&&A>=dayStart),win=m=>bad?false:A!=null&&B!=null?(A>B?(m>=A||m<=B):(m>=A&&m<=B)):A!=null?(m>=A&&m<=A+180):B!=null?(m<=B&&m>=B-180):true;   // one-sided time filters reach 3 hours only; tf: a time window is set, so earlier departures of today stay in the list
     [0,-1].forEach(o=>ents.forEach(e=>sched(e.d,o).forEach((q,i)=>{   // o=-1: yesterday's trips still running past midnight
-      const t=q.t,sp=e.d.stops[e.i];let m=ov(t)+e.off;if(o)m-=1440;
+      const t=q.t,rt=routeAt(e.d,dtOf(o,t)),si=rt.stops.findIndex((x,k)=>k<=rt.term&&!x.x&&x.stationId===id);if(si<0)return;const sp=rt.stops[si];let m=ov(t)+rt.cum[si];if(o)m-=1440;
       if((m<n-PVMIN&&!tf)||(F.sel.size&&!F.sel.has(e.l.id))||(F.types.size&&!F.types.has(e.l.type))||!win(m)||
-        (F.via&&!e.d.stops.some((x,k)=>k>e.i&&!x.x&&x.stationId===F.via))||(F.from&&!e.d.stops.some((x,k)=>k<e.i&&!x.x&&x.stationId===F.from))||(!F.inclTerm&&!termAll&&e.i===last(e)))return;
-      out.push({...e,m,ti:i,y:o?1:0,qx:q.x,qa:q.a,sx:sp.x,sa:sp.add,st:q.x?'':dstat(sched(e.d,o).lts,t),tg:q.x||sp.x?null:turnGap(e.l,e.d,t,o)})})));
+        (F.via&&!rt.stops.some((x,k)=>k>si&&k<=rt.term&&!x.x&&x.stationId===F.via))||(F.from&&!rt.stops.some((x,k)=>k<si&&!x.x&&x.stationId===F.from))||(!F.inclTerm&&!termAll&&si===rt.term))return;
+      out.push({...e,d:rt,i:si,off:rt.cum[si],m,ti:i,y:o?1:0,qx:q.x,qa:q.a,sx:sp.x,sa:sp.add,st:q.x?'':dstat(sched(e.d,o).lts,t),tg:q.x||sp.x?null:turnGap(e.l,rt,t,o)})})));
     out.sort((a,b)=>a.m-b.m);
     const up=out.filter(e=>e.m>=n),pv=out.filter(e=>e.m<n&&e.m>=n-PVMIN).slice(-PV),sim=tf?out.filter(e=>e.m<n):[],pages=Math.max(1,Math.ceil(up.length/PG));
     F.page=Math.min(Math.max(F.page,0),pages-1);

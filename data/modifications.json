@@ -86,6 +86,386 @@
           ]
         }
       }
+    },
+    {
+      "id": "change_my8jbbpm",
+      "type": "ADDITIONAL_SERVICE",
+      "title": "Free and additional transit for the New Year night",
+      "message": "Lines T2, T21, A5, A12, A15, A23, A27A and A33 will have additional departures. Additionally, there will be no fares starting from 22:00 on December 31st until the end of the last additional departure.",
+      "titleBG": "Допълнителен и безплатен транспорт за новогодишната нощ",
+      "messageBG": "Линии T2, T21, A5, A12, A15, A23, A27A и A33 ще получат допълнителни курсове. Безплатният транспорт започва от 22:00 на 31-ви декември и продължава до края на последният допълнителен курс.",
+      "forDev": "",
+      "validityPeriod": {
+        "start": {
+          "year": 2026,
+          "month": 12,
+          "day": 31,
+          "hour": 22,
+          "minute": 0
+        },
+        "end": {
+          "year": 2027,
+          "month": 1,
+          "day": 1,
+          "hour": 2,
+          "minute": 0
+        }
+      },
+      "affectedEntities": {
+        "A5_CoopMarket": {
+          "workday": [
+            "00:20",
+            "23:00"
+          ],
+          "holiday": [
+            "00:20",
+            "23:00"
+          ]
+        },
+        "A5_RailwayStationNikolaevska": {
+          "workday": [
+            "01:00",
+            "23:40"
+          ],
+          "holiday": [
+            "01:00",
+            "23:40"
+          ]
+        },
+        "A12_Mototehnika": {
+          "workday": [
+            "00:00",
+            "01:00",
+            "23:00"
+          ],
+          "holiday": [
+            "00:00",
+            "01:00",
+            "23:00"
+          ]
+        },
+        "A12_RailwayStationBorisova": {
+          "workday": [
+            "00:30",
+            "01:30",
+            "23:30"
+          ],
+          "holiday": [
+            "00:30",
+            "01:30",
+            "23:30"
+          ]
+        },
+        "A15_Mototehnika": {
+          "workday": [
+            "00:10",
+            "22:30"
+          ],
+          "holiday": [
+            "00:10",
+            "22:30"
+          ]
+        },
+        "A15_Strelbishteto": {
+          "workday": [
+            "01:00",
+            "23:20"
+          ],
+          "holiday": [
+            "01:00",
+            "23:20"
+          ]
+        },
+        "A20_PragaSqr": {
+          "workday": [
+            "00:30",
+            "23:20"
+          ],
+          "holiday": [
+            "00:30",
+            "23:20"
+          ]
+        },
+        "A20_SaintOuan": {
+          "workday": [
+            "01:05",
+            "23:55"
+          ],
+          "holiday": [
+            "01:05",
+            "23:55"
+          ]
+        },
+        "T21_RazpredelitelnaRailwayStation": {
+          "workday": [
+            "00:50",
+            "22:50",
+            "23:50"
+          ],
+          "holiday": [
+            "00:50",
+            "22:50",
+            "23:50"
+          ]
+        },
+        "T21_Charodeyka": {
+          "workday": [
+            "00:20",
+            "01:20",
+            "23:20"
+          ],
+          "holiday": [
+            "00:20",
+            "01:20",
+            "23:20"
+          ]
+        },
+        "A23_HouseOfCulture": {
+          "workday": [
+            "00:20",
+            "22:00",
+            "23:10"
+          ],
+          "holiday": [
+            "00:20",
+            "22:00",
+            "23:10"
+          ]
+        },
+        "A23_Block 48": {
+          "workday": [
+            "00:55",
+            "22:35",
+            "23:45"
+          ],
+          "holiday": [
+            "00:55",
+            "22:35",
+            "23:45"
+          ]
+        },
+        "A27A_26TutrakanBlvd": {
+          "workday": [
+            "01:00",
+            "22:40",
+            "23:50"
+          ],
+          "holiday": [
+            "01:00",
+            "22:40",
+            "23:50"
+          ]
+        },
+        "A27A_Block48": {
+          "workday": [
+            "00:25",
+            "01:35",
+            "23:15"
+          ],
+          "holiday": [
+            "00:25",
+            "01:35",
+            "23:15"
+          ]
+        },
+        "A33_ObrChiflik_South": {
+          "workday": [
+            "01:00"
+          ],
+          "holiday": [
+            "01:00"
+          ]
+        },
+        "A33_RazpredelitelnaRailwayStation": {
+          "workday": [
+            "23:00"
+          ],
+          "holiday": [
+            "23:00"
+          ]
+        }
+      }
+    },
+    {
+      "id": "change_my8kecyn",
+      "type": "SPECIAL",
+      "title": "Notice for line T2",
+      "message": "All additional departures of line T2 will use a shorter route. Stops removed: ZHITI/Fazan, Yuta/Orgahim, Winery/Fire Brigade and BOR/Dairy Plant.",
+      "titleBG": "Информация за линия T2",
+      "messageBG": "Всички допълнителни курсове на линия Т2 ще използват съкратен маршрут. Отменени спирки: ЖИТИ/Фазан, Юта/Оргахим, Винзавод/Пожарна и БОР/Млекозавод,",
+      "forDev": "",
+      "validityPeriod": {
+        "start": {
+          "year": 2025,
+          "month": 12,
+          "day": 31,
+          "hour": 22,
+          "minute": 40
+        },
+        "end": {
+          "year": 2027,
+          "month": 1,
+          "day": 1,
+          "hour": 2,
+          "minute": 0
+        }
+      },
+      "affectedEntities": {
+        "specialLine": {
+          "id": "T2A",
+          "type": "special",
+          "color": "#1356d3",
+          "displayName": "T2A",
+          "directions": [
+            {
+              "id": "T2A_SaintOuan",
+              "displayName": "\"Saint Ouan\" str.",
+              "displayNameBG": "Ул. „Сент Уан“",
+              "smallText": "",
+              "smallTextBG": "",
+              "stops": [
+                {
+                  "stationId": "CAT",
+                  "offsetMinutes": 2
+                },
+                {
+                  "stationId": "AVKO",
+                  "offsetMinutes": 2
+                },
+                {
+                  "stationId": "MallRuseIRIS",
+                  "offsetMinutes": 2
+                },
+                {
+                  "stationId": "SubstationNorth",
+                  "offsetMinutes": 2
+                },
+                {
+                  "stationId": "Stif",
+                  "offsetMinutes": 1
+                },
+                {
+                  "stationId": "PetarKaraminchev",
+                  "offsetMinutes": 3
+                },
+                {
+                  "stationId": "Yalta",
+                  "offsetMinutes": 3
+                },
+                {
+                  "stationId": "SBA",
+                  "offsetMinutes": 2
+                },
+                {
+                  "stationId": "MathsHighSchoolNorth",
+                  "offsetMinutes": 2
+                },
+                {
+                  "stationId": "MarielaSoni",
+                  "offsetMinutes": 2
+                },
+                {
+                  "stationId": "SaintOuan",
+                  "offsetMinutes": 0
+                }
+              ],
+              "schedules": {
+                "workday": [
+                  "00:10",
+                  "00:40",
+                  "01:10",
+                  "01:40",
+                  "23:10",
+                  "23:40"
+                ],
+                "holiday": [
+                  "00:10",
+                  "00:40",
+                  "01:10",
+                  "01:40",
+                  "23:10",
+                  "23:40"
+                ]
+              }
+            },
+            {
+              "id": "T2A_Mototehnika",
+              "displayName": "Mototehnika",
+              "displayNameBG": "Мототехника",
+              "smallText": "",
+              "smallTextBG": "",
+              "stops": [
+                {
+                  "stationId": "ShipbuildingHighSchool",
+                  "offsetMinutes": 1
+                },
+                {
+                  "stationId": "ChaykaEast",
+                  "offsetMinutes": 2
+                },
+                {
+                  "stationId": "MathsHighSchoolSouth",
+                  "offsetMinutes": 2
+                },
+                {
+                  "stationId": "Skobelev",
+                  "offsetMinutes": 2
+                },
+                {
+                  "stationId": "Bricolage",
+                  "offsetMinutes": 2
+                },
+                {
+                  "stationId": "Kaufland",
+                  "offsetMinutes": 1
+                },
+                {
+                  "stationId": "NaidenKirov",
+                  "offsetMinutes": 2
+                },
+                {
+                  "stationId": "Olymp",
+                  "offsetMinutes": 2
+                },
+                {
+                  "stationId": "SubstationSouth",
+                  "offsetMinutes": 2
+                },
+                {
+                  "stationId": "ThirdPolyclinic",
+                  "offsetMinutes": 2
+                },
+                {
+                  "stationId": "DunavPrintery",
+                  "offsetMinutes": 2
+                },
+                {
+                  "stationId": "Mototehnika",
+                  "offsetMinutes": 0
+                }
+              ],
+              "schedules": {
+                "workday": [
+                  "00:10",
+                  "00:40",
+                  "01:10",
+                  "22:40",
+                  "23:10",
+                  "23:40"
+                ],
+                "holiday": [
+                  "00:10",
+                  "00:40",
+                  "01:10",
+                  "22:40",
+                  "23:10",
+                  "23:40"
+                ]
+              }
+            }
+          ]
+        }
+      }
     }
   ]
 }
