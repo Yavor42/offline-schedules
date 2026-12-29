@@ -99,7 +99,7 @@
         "start": {
           "year": 2026,
           "month": 12,
-          "day": 31,
+          "day": 29,
           "hour": 22,
           "minute": 0
         },
@@ -296,7 +296,7 @@
       "forDev": "",
       "validityPeriod": {
         "start": {
-          "year": 2025,
+          "year": 2026,
           "month": 12,
           "day": 31,
           "hour": 22,
